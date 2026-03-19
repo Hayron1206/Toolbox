@@ -63,9 +63,9 @@ return [
     |
     */
 
-    'logo' => '<b>Admin</b>LTE',
-    'logo_img' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
-    'logo_img_class' => 'brand-image img-circle elevation-3',
+    'logo' => '<b>TOOLBOX</b>',
+    'logo_img' => 'vendor/adminlte/dist/img/logotoolbox.png',
+    'logo_img_class' => 'brand-image',
     'logo_img_xl' => null,
     'logo_img_xl_class' => 'brand-image-xs',
     'logo_img_alt' => 'Admin Logo',
@@ -113,7 +113,7 @@ return [
         'enabled' => true,
         'mode' => 'fullscreen',
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
+            'path' => 'vendor/adminlte/dist/img/logotoolbox.png',
             'alt' => 'AdminLTE Preloader Image',
             'effect' => 'animation__shake',
             'width' => 60,
@@ -306,7 +306,7 @@ return [
             'topnav_right' => true,
         ],
         [
-            'type'         => 'fullscreen-widget',
+            // 'type'         => 'fullscreen-widget',
             'topnav_right' => true,
         ],
 
@@ -359,7 +359,32 @@ return [
             ],
         ],
 
-        // 3. UTILITÁRIOS GERAIS
+        // 3. PDF & IMAGENS
+        [
+            'text'    => 'PDF',
+            'icon'    => 'fas fa-fw fa-file-pdf',
+            'submenu' => [
+                [
+                    'text'  => 'Juntar PDFs',
+                    'route' => 'ferramentas.pdf.juntar', // Nossa nova rota real!
+                    'icon'  => 'fas fa-fw fa-layer-group',
+                ],
+                // Futuramente adicionamos aqui a rota de Dividir PDF
+            ],
+        ],
+        [
+            'text'    => 'Imagens',
+            'icon'    => 'fas fa-fw fa-image',
+            'submenu' => [
+                [
+                    'text'  => 'Redimensionar',
+                    'route' => 'ferramentas.imagem.redimensionar', // Nossa nova rota real!
+                    'icon'  => 'fas fa-fw fa-expand-arrows-alt',
+                ],
+            ],
+        ],
+
+        // 4. UTILITÁRIOS GERAIS
         [
             'text'    => 'Utilitários Gerais',
             'icon'    => 'fas fa-fw fa-tools',
@@ -367,12 +392,48 @@ return [
                 [
                     'text'  => 'Gerador de QR Code',
                     'route' => 'ferramentas.utilitarios.qrcode',
-                    'icon'  => 'far fa-fw fa-circle',
+                    'icon'  => 'far fa-fw fa-qrcode color-white',
                 ],
                 [
                     'text'  => 'Calculadora Hash',
                     'route' => 'ferramentas.utilitarios.hash',
                     'icon'  => 'far fa-fw fa-circle',
+                ],
+                [
+                    'text'  => 'Renomeador em massa',
+                    'route' => 'ferramentas.utilitarios.renomeador',
+                    'icon'  => 'far fa-fw fa-circle',
+                ],
+                [
+                    'text'  => 'Organizador de arquivos',
+                    'route' => 'ferramentas.utilitarios.organizador',
+                    'icon'  => 'far fa-fw fa-circle',
+                ],
+            ],
+        ],
+
+        // --- CONFIGURAÇÕES E AJUDA ---
+        [
+            'text'    => 'Configurações',
+            'icon'    => 'fas fa-fw fa-cog', // Ícone de engrenagem
+            'submenu' => [
+                [
+                    'text'   => 'Demo AdminLTE (Local)',
+                    'url'    => 'adminlte-demo/index.html',
+                    'icon'   => 'fas fa-fw fa-desktop',
+                    'target' => '_blank',
+                ],
+                [
+                    'text'   => 'Documentação Laravel',
+                    'url'    => 'https://laravel.com/docs',
+                    'icon'   => 'fab fa-fw fa-laravel',
+                    'target' => '_blank',
+                ],
+                [
+                    'text'   => 'Doc. Laravel AdminLTE',
+                    'url'    => 'https://github.com/jeroennoten/Laravel-AdminLTE/wiki',
+                    'icon'   => 'fab fa-fw fa-github',
+                    'target' => '_blank',
                 ],
             ],
         ],
