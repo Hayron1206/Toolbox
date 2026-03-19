@@ -6,15 +6,8 @@ return [
     |--------------------------------------------------------------------------
     | Title
     |--------------------------------------------------------------------------
-    |
-    | Here you can change the default title of your admin panel.
-    |
-    | For detailed instructions you can look the title section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Configuration
-    |
     */
-
-    'title' => 'AdminLTE 3',
+    'title' => 'Toolbox',
     'title_prefix' => '',
     'title_postfix' => '',
 
@@ -22,14 +15,7 @@ return [
     |--------------------------------------------------------------------------
     | Favicon
     |--------------------------------------------------------------------------
-    |
-    | Here you can activate the favicon.
-    |
-    | For detailed instructions you can look the favicon section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Configuration
-    |
     */
-
     'use_ico_only' => false,
     'use_full_favicon' => false,
 
@@ -37,16 +23,7 @@ return [
     |--------------------------------------------------------------------------
     | Google Fonts
     |--------------------------------------------------------------------------
-    |
-    | Here you can allow or not the use of external google fonts. Disabling the
-    | google fonts may be useful if your admin panel internet access is
-    | restricted somehow.
-    |
-    | For detailed instructions you can look the google fonts section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Configuration
-    |
     */
-
     'google_fonts' => [
         'allowed' => true,
     ],
@@ -55,14 +32,7 @@ return [
     |--------------------------------------------------------------------------
     | Admin Panel Logo
     |--------------------------------------------------------------------------
-    |
-    | Here you can change the logo of your admin panel.
-    |
-    | For detailed instructions you can look the logo section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Configuration
-    |
     */
-
     'logo' => '<b>TOOLBOX</b>',
     'logo_img' => 'vendor/adminlte/dist/img/logotoolbox.png',
     'logo_img_class' => 'brand-image',
@@ -74,15 +44,7 @@ return [
     |--------------------------------------------------------------------------
     | Authentication Logo
     |--------------------------------------------------------------------------
-    |
-    | Here you can setup an alternative logo to use on your login and register
-    | screens. When disabled, the admin panel logo will be used instead.
-    |
-    | For detailed instructions you can look the auth logo section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Configuration
-    |
     */
-
     'auth_logo' => [
         'enabled' => false,
         'img' => [
@@ -98,17 +60,7 @@ return [
     |--------------------------------------------------------------------------
     | Preloader Animation
     |--------------------------------------------------------------------------
-    |
-    | Here you can change the preloader animation configuration. Currently, two
-    | modes are supported: 'fullscreen' for a fullscreen preloader animation
-    | and 'cwrapper' to attach the preloader animation into the content-wrapper
-    | element and avoid overlapping it with the sidebars and the top navbar.
-    |
-    | For detailed instructions you can look the preloader section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Configuration
-    |
     */
-
     'preloader' => [
         'enabled' => true,
         'mode' => 'fullscreen',
@@ -125,14 +77,7 @@ return [
     |--------------------------------------------------------------------------
     | User Menu
     |--------------------------------------------------------------------------
-    |
-    | Here you can activate and change the user menu.
-    |
-    | For detailed instructions you can look the user menu section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Configuration
-    |
     */
-
     'usermenu_enabled' => true,
     'usermenu_header' => false,
     'usermenu_header_class' => 'bg-primary',
@@ -144,14 +89,7 @@ return [
     |--------------------------------------------------------------------------
     | Layout
     |--------------------------------------------------------------------------
-    |
-    | Here we change the layout of your admin panel.
-    |
-    | For detailed instructions you can look the layout section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Layout-and-Styling-Configuration
-    |
     */
-
     'layout_topnav' => null,
     'layout_boxed' => null,
     'layout_fixed_sidebar' => null,
@@ -163,14 +101,7 @@ return [
     |--------------------------------------------------------------------------
     | Authentication Views Classes
     |--------------------------------------------------------------------------
-    |
-    | Here you can change the look and behavior of the authentication views.
-    |
-    | For detailed instructions you can look the auth classes section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Layout-and-Styling-Configuration
-    |
     */
-
     'classes_auth_card' => 'card-outline card-primary',
     'classes_auth_header' => '',
     'classes_auth_body' => '',
@@ -182,14 +113,7 @@ return [
     |--------------------------------------------------------------------------
     | Admin Panel Classes
     |--------------------------------------------------------------------------
-    |
-    | Here you can change the look and behavior of the admin panel.
-    |
-    | For detailed instructions you can look the admin panel classes here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Layout-and-Styling-Configuration
-    |
     */
-
     'classes_body' => '',
     'classes_brand' => '',
     'classes_brand_text' => '',
@@ -206,14 +130,7 @@ return [
     |--------------------------------------------------------------------------
     | Sidebar
     |--------------------------------------------------------------------------
-    |
-    | Here we can modify the sidebar of the admin panel.
-    |
-    | For detailed instructions you can look the sidebar section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Layout-and-Styling-Configuration
-    |
     */
-
     'sidebar_mini' => 'lg',
     'sidebar_collapse' => false,
     'sidebar_collapse_auto_size' => false,
@@ -228,14 +145,7 @@ return [
     |--------------------------------------------------------------------------
     | Control Sidebar (Right Sidebar)
     |--------------------------------------------------------------------------
-    |
-    | Here we can modify the right sidebar aka control sidebar of the admin panel.
-    |
-    | For detailed instructions you can look the right sidebar section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Layout-and-Styling-Configuration
-    |
     */
-
     'right_sidebar' => false,
     'right_sidebar_icon' => 'fas fa-cogs',
     'right_sidebar_theme' => 'dark',
@@ -248,14 +158,7 @@ return [
     |--------------------------------------------------------------------------
     | URLs
     |--------------------------------------------------------------------------
-    |
-    | Here we can modify the url settings of the admin panel.
-    |
-    | For detailed instructions you can look the urls section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Basic-Configuration
-    |
     */
-
     'use_route_url' => false,
     'dashboard_url' => 'home',
     'logout_url' => 'logout',
@@ -270,18 +173,7 @@ return [
     |--------------------------------------------------------------------------
     | Laravel Asset Bundling
     |--------------------------------------------------------------------------
-    |
-    | Here we can enable the Laravel Asset Bundling option for the admin panel.
-    | Currently, the next modes are supported: 'mix', 'vite' and 'vite_js_only'.
-    | When using 'vite_js_only', it's expected that your CSS is imported using
-    | JavaScript. Typically, in your application's 'resources/js/app.js' file.
-    | If you are not using any of these, leave it as 'false'.
-    |
-    | For detailed instructions you can look the asset bundling section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration
-    |
     */
-
     'laravel_asset_bundling' => false,
     'laravel_css_path' => 'css/app.css',
     'laravel_js_path' => 'js/app.js',
@@ -290,23 +182,15 @@ return [
     |--------------------------------------------------------------------------
     | Menu Items
     |--------------------------------------------------------------------------
-    |
-    | Here we can modify the sidebar/top navigation of the admin panel.
-    |
-    | For detailed instructions you can look here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Menu-Configuration
-    |
     */
-
     'menu' => [
-        // Pode manter a barra de pesquisa ou outros itens do topo se quiser...
         [
             'type'         => 'navbar-search',
             'text'         => 'search',
             'topnav_right' => true,
         ],
         [
-            // 'type'         => 'fullscreen-widget',
+            'type'         => 'fullscreen-widget',
             'topnav_right' => true,
         ],
 
@@ -359,17 +243,21 @@ return [
             ],
         ],
 
-        // 3. PDF & IMAGENS
+        // 3. PDF E IMAGENS
         [
             'text'    => 'PDF',
             'icon'    => 'fas fa-fw fa-file-pdf',
             'submenu' => [
                 [
                     'text'  => 'Juntar PDFs',
-                    'route' => 'ferramentas.pdf.juntar', // Nossa nova rota real!
+                    'route' => 'ferramentas.pdf.juntar',
                     'icon'  => 'fas fa-fw fa-layer-group',
                 ],
-                // Futuramente adicionamos aqui a rota de Dividir PDF
+                [
+                    'text'  => 'Imagens para PDF',
+                    'route' => 'ferramentas.pdf.imagens_para_pdf', 
+                    'icon'  => 'fas fa-fw fa-file-image',
+                ],
             ],
         ],
         [
@@ -378,7 +266,7 @@ return [
             'submenu' => [
                 [
                     'text'  => 'Redimensionar',
-                    'route' => 'ferramentas.imagem.redimensionar', // Nossa nova rota real!
+                    'route' => 'ferramentas.imagem.redimensionar',
                     'icon'  => 'fas fa-fw fa-expand-arrows-alt',
                 ],
             ],
@@ -392,30 +280,31 @@ return [
                 [
                     'text'  => 'Gerador de QR Code',
                     'route' => 'ferramentas.utilitarios.qrcode',
-                    'icon'  => 'far fa-fw fa-qrcode color-white',
+                    'icon'  => 'fas fa-fw fa-qrcode',
                 ],
                 [
                     'text'  => 'Calculadora Hash',
                     'route' => 'ferramentas.utilitarios.hash',
-                    'icon'  => 'far fa-fw fa-circle',
+                    'icon'  => 'fas fa-fw fa-hashtag',
                 ],
                 [
                     'text'  => 'Renomeador em massa',
                     'route' => 'ferramentas.utilitarios.renomeador',
-                    'icon'  => 'far fa-fw fa-circle',
+                    'icon'  => 'fas fa-fw fa-edit',
                 ],
                 [
                     'text'  => 'Organizador de arquivos',
                     'route' => 'ferramentas.utilitarios.organizador',
-                    'icon'  => 'far fa-fw fa-circle',
+                    'icon'  => 'fas fa-fw fa-folder-open',
                 ],
             ],
         ],
 
         // --- CONFIGURAÇÕES E AJUDA ---
+        ['header' => 'SISTEMA'],
         [
             'text'    => 'Configurações',
-            'icon'    => 'fas fa-fw fa-cog', // Ícone de engrenagem
+            'icon'    => 'fas fa-fw fa-cog',
             'submenu' => [
                 [
                     'text'   => 'Demo AdminLTE (Local)',
@@ -430,7 +319,7 @@ return [
                     'target' => '_blank',
                 ],
                 [
-                    'text'   => 'Doc. Laravel AdminLTE',
+                    'text'   => 'Doc. AdminLTE',
                     'url'    => 'https://github.com/jeroennoten/Laravel-AdminLTE/wiki',
                     'icon'   => 'fab fa-fw fa-github',
                     'target' => '_blank',
@@ -443,14 +332,7 @@ return [
     |--------------------------------------------------------------------------
     | Menu Filters
     |--------------------------------------------------------------------------
-    |
-    | Here we can modify the menu filters of the admin panel.
-    |
-    | For detailed instructions you can look the menu filters section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Menu-Configuration
-    |
     */
-
     'filters' => [
         JeroenNoten\LaravelAdminLte\Menu\Filters\GateFilter::class,
         JeroenNoten\LaravelAdminLte\Menu\Filters\HrefFilter::class,
@@ -465,14 +347,7 @@ return [
     |--------------------------------------------------------------------------
     | Plugins Initialization
     |--------------------------------------------------------------------------
-    |
-    | Here we can modify the plugins used inside the admin panel.
-    |
-    | For detailed instructions you can look the plugins section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Plugins-Configuration
-    |
     */
-
     'plugins' => [
         'Datatables' => [
             'active' => false,
@@ -550,15 +425,7 @@ return [
     |--------------------------------------------------------------------------
     | IFrame
     |--------------------------------------------------------------------------
-    |
-    | Here we change the IFrame mode configuration. Note these changes will
-    | only apply to the view that extends and enable the IFrame mode.
-    |
-    | For detailed instructions you can look the iframe mode section here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/IFrame-Mode-Configuration
-    |
     */
-
     'iframe' => [
         'default_tab' => [
             'url' => null,
@@ -583,13 +450,6 @@ return [
     |--------------------------------------------------------------------------
     | Livewire
     |--------------------------------------------------------------------------
-    |
-    | Here we can enable the Livewire support.
-    |
-    | For detailed instructions you can look the livewire here:
-    | https://github.com/jeroennoten/Laravel-AdminLTE/wiki/Other-Configuration
-    |
     */
-
     'livewire' => false,
 ];

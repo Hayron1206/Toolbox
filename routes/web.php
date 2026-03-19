@@ -45,6 +45,8 @@ Route::middleware(['auth'])->group(function () {
         // --- PDF ---
         Route::get('/pdf/juntar', [PdfController::class, 'juntar'])->name('pdf.juntar');
         Route::post('/pdf/juntar', [PdfController::class, 'processarJuntar'])->name('pdf.juntar.post');
+        Route::get('/pdf/imagens-para-pdf', [PdfController::class, 'imagensParaPdf'])->name('pdf.imagens_para_pdf');
+        Route::post('/pdf/imagens-para-pdf', [PdfController::class, 'processarImagensParaPdf'])->name('pdf.imagens_para_pdf.post');
 
         // --- IMAGEM ---
         Route::get('/imagem/redimensionar', [ImagemController::class, 'redimensionar'])->name('imagem.redimensionar');
