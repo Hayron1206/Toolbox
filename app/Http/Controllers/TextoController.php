@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
-class TextoController extends Controller
-{
+class TextoController extends Controller{
+    
     // Exibe as views
     public function comparador() { return view('ferramentas.texto.comparador'); }
     public function limpador() { return view('ferramentas.texto.limpador'); }
@@ -13,8 +13,7 @@ class TextoController extends Controller
     public function separador() { return view('ferramentas.texto.separador'); }
 
     // Métodos para processar os dados (Backend)
-    public function processarLimpador(Request $request)
-    {
+    public function processarLimpador(Request $request){
         $textoSujo = $request->input('texto_input');
         $soNumeros = $request->has('apenas_numeros'); // Checkbox
 
@@ -35,6 +34,77 @@ class TextoController extends Controller
         return view('ferramentas.texto.limpador', [
             'textoLimpo' => trim($textoLimpo),
             'textoOriginal' => $textoSujo
+        ]);
+    }
+
+    // Processa a Divisão de Listas em Grupos
+    public function processarSeparador(Request $request){
+        $request->validate([
+            'texto_input' => 'required|string',
+            'tamanho_grupo' => 'required|integer|min:1',
+        ]);
+
+        $texto = $request->input('texto_input');
+        $tamanho = $request->input('tamanho_grupo');
+
+        // Extrai as linhas removendo espaços extras e ignorando as linhas vazias
+        $linhas = explode("\n", str_replace("\r", "", $texto));
+        $itens = [];
+        foreach ($linhas as $linha) {
+            $limpo = trim($linha);
+            if ($limpo !== '') {
+                $itens[] = $limpo;
+            }
+        }
+
+        if (count($itens) === 0) {
+            return back()->with('error', 'A lista fornecida está vazia ou contém apenas espaços em branco.');
+        }
+
+        // Divide a lista em blocos (chunks) com o tamanho especificado (replicando a lógica Python)
+        $grupos = array_chunk($itens, $tamanho);
+        $resultadoFinal = '';
+
+        // Cria a formatação "--- Grupo X ---"
+        foreach ($grupos as $index => $grupo) {
+            $numGrupo = $index + 1;
+            $resultadoFinal .= "--- Grupo {$numGrupo} ---\n";
+            $resultadoFinal .= implode("\n", $grupo);
+            $resultadoFinal .= "\n\n";
+        }
+
+        return view('ferramentas.texto.separador', [
+            'textoOriginal' => $texto,
+            'textoLimpo' => trim($resultadoFinal),
+            'tamanho_grupo' => $tamanho
+        ]);
+    }
+
+    // Processa a Comparação de Listas
+    public function processarComparador(Request $request){
+        $request->validate([
+            'lista1' => 'required|string',
+            'lista2' => 'required|string',
+        ]);
+
+        $lista1 = explode("\n", trim($request->input('lista1')));
+        $lista2 = explode("\n", trim($request->input('lista2')));
+
+        // Remove espaços em branco e linhas vazias
+        $lista1 = array_filter(array_map('trim', $lista1));
+        $lista2 = array_filter(array_map('trim', $lista2));
+
+        // Encontra os itens em comum
+        $itensEmComum = array_intersect($lista1, $lista2);
+
+        // Encontra os itens que estão em uma lista mas não na outra
+        $itensUnicosLista1 = array_diff($lista1, $lista2);
+        $itensUnicosLista2 = array_diff($lista2, $lista1);
+
+        return view('ferramentas.texto.comparador', [
+            'itensEmComum' => $itensEmComum,
+            'itensUnicosLista1' => $itensUnicosLista1,
+            'itensUnicosLista2' => $itensUnicosLista2
         ]);
     }
 }
