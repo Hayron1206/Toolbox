@@ -51,6 +51,10 @@ Route::middleware(['auth'])->group(function () {
         // --- IMAGEM ---
         Route::get('/imagem/redimensionar', [ImagemController::class, 'redimensionar'])->name('imagem.redimensionar');
         Route::post('/imagem/redimensionar', [ImagemController::class, 'processarRedimensionar'])->name('imagem.redimensionar.post');
+        Route::get('/imagem/comprimir', [ImagemController::class, 'comprimir'])->name('imagem.comprimir');
+        Route::post('/imagem/comprimir', [ImagemController::class, 'processarComprimir'])->name('imagem.comprimir.post');
+        Route::get('/imagem/pdf-para-imagens', [ImagemController::class, 'pdfParaImagens'])->name('imagem.pdf_para_imagens');
+        Route::post('/imagem/pdf-para-imagens', [ImagemController::class, 'processarPdfParaImagens'])->name('imagem.pdf_para_imagens.post');
 
         // --- UTILITÁRIOS ---
         Route::get('/utilitarios/qrcode', function() { return 'Página QR Code'; })->name('utilitarios.qrcode');

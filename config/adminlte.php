@@ -269,6 +269,16 @@ return [
                     'route' => 'ferramentas.imagem.redimensionar',
                     'icon'  => 'fas fa-fw fa-expand-arrows-alt',
                 ],
+                [
+                    'text'  => 'Comprimir',
+                    'route' => 'ferramentas.imagem.comprimir',
+                    'icon'  => 'fas fa-fw fa-compress-arrows-alt',
+                ],
+                [
+                    'text'  => 'PDF para Imagens',
+                    'route' => 'ferramentas.imagem.pdf_para_imagens', 
+                    'icon'  => 'fas fa-fw fa-file-pdf',
+                ],
             ],
         ],
 
