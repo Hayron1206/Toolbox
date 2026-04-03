@@ -79,93 +79,113 @@ class ImagemController extends Controller
 
     public function processarPdfParaImagens(Request $request)
     {
+        // 1. Agora validamos um ARRAY de PDFs
         $request->validate([
-            'pdf' => 'required|mimes:pdf|max:20480', // Máx 20MB
+            'pdfs' => 'required|array',
+            'pdfs.*' => 'required|mimes:pdf|max:20480', // Máx 20MB por cada ficheiro
             'formato' => 'required|in:jpg,png,webp',
         ]);
 
-        $pdfFile = $request->file('pdf');
+        $pdfs = $request->file('pdfs'); // Recebemos vários!
         $formato = $request->formato;
-        $nomeOriginal = pathinfo($pdfFile->getClientOriginalName(), PATHINFO_FILENAME);
 
-        // Cria a pasta temporária onde o Python vai deitar as imagens
-        $pastaTemp = storage_path('app/temp_pdf2img_' . time());
-        File::makeDirectory($pastaTemp);
-
-        $caminhoPdf = $pdfFile->getPathname();
+        // Cria uma pasta "Mãe" temporária para este lote
+        $pastaTempBase = storage_path('app/temp_lote_pdf2img_' . time());
+        File::makeDirectory($pastaTempBase);
         
-        // Caminho para o nosso mini-script Python
         $scriptPython = base_path('scripts/conversor_pdf.py');
-
+        
         try {
-            // ========================================================
-            // A MAGIA ACONTECE AQUI: O Laravel chama o Python!
-            // ========================================================
-            $resultado = Process::run([
-                'python', // NOTA: Se no seu Windows o comando for python3, altere aqui
-                $scriptPython,
-                $caminhoPdf,
-                $pastaTemp,
-                $formato
-            ]);
+            $todasImagens = [];
 
-            // Se o Python "gritar" ou der erro
-            if (!$resultado->successful() || str_contains($resultado->output(), 'ERRO')) {
-                throw new \Exception("Erro no script Python: " . $resultado->errorOutput() . " " . $resultado->output());
+            // 2. O Loop Mágico: Passa cada PDF no Python
+            foreach ($pdfs as $pdfFile) {
+                $nomeOriginal = pathinfo($pdfFile->getClientOriginalName(), PATHINFO_FILENAME);
+                $caminhoPdf = $pdfFile->getPathname();
+                
+                // Cria uma subpasta para as imagens deste PDF específico não se misturarem
+                $pastaTempPdf = $pastaTempBase . '/' . md5($nomeOriginal . time());
+                File::makeDirectory($pastaTempPdf);
+
+                // Manda o Python trabalhar neste PDF
+                $resultado = Process::run([
+                    'python', 
+                    $scriptPython,
+                    $caminhoPdf,
+                    $pastaTempPdf,
+                    $formato
+                ]);
+
+                if (!$resultado->successful() || str_contains($resultado->output(), 'ERRO')) {
+                    throw new \Exception("Erro no Python ao processar o ficheiro '{$nomeOriginal}'.");
+                }
+
+                // Vai ler as imagens que o Python cuspiu nesta subpasta
+                $arquivos = File::files($pastaTempPdf);
+                
+                foreach ($arquivos as $indice => $arquivo) {
+                    $numeroReal = $indice + 1;
+                    // Exemplo de nome: "Fatura_pag_1.jpg", "Fatura_pag_2.jpg"
+                    // Se for um lote (vários PDFs), cria uma subpasta com o nome do PDF dentro do ZIP!
+                if (count($pdfs) > 1) {
+                    $nomeFinalZip = $nomeOriginal . '/pag_' . $numeroReal . '.' . $formato;
+                } else {
+                    $nomeFinalZip = $nomeOriginal . '_pag_' . $numeroReal . '.' . $formato;
+                }
+
+                $todasImagens[] = [
+                    'caminho_real' => $arquivo->getPathname(),
+                    'nome_zip' => $nomeFinalZip
+                ];
+                }
             }
 
-            // O Laravel vai à pasta ver quantas imagens o Python gerou
-            $arquivos = File::files($pastaTemp);
-            $numeroPaginas = count($arquivos);
+            $totalGerado = count($todasImagens);
 
-            if ($numeroPaginas === 0) {
-                throw new \Exception("O Python não gerou nenhuma imagem.");
+            if ($totalGerado === 0) {
+                throw new \Exception("Nenhuma imagem foi gerada. Verifique se os PDFs estão vazios.");
             }
 
             // ========================================================
-            // CENÁRIO 1: APENAS 1 PÁGINA (Descarrega a imagem direto)
+            // CENÁRIO 1: Apenas 1 imagem gerada no lote inteiro
             // ========================================================
-            if ($numeroPaginas === 1) {
-                $caminhoImagemUnica = $arquivos[0]->getPathname();
-                $nomeImagemFinal = $nomeOriginal . '.' . $formato;
+            if ($totalGerado === 1) {
+                $imagem = $todasImagens[0];
+                $caminhoFinal = storage_path('app/temp_' . time() . '_' . $imagem['nome_zip']);
+                File::move($imagem['caminho_real'], $caminhoFinal);
+                File::deleteDirectory($pastaTempBase); // Limpeza
                 
-                // Vamos mover a imagem para fora da pasta temp para podermos apagar a pasta
-                $caminhoFinal = storage_path('app/temp_' . time() . '_' . $nomeImagemFinal);
-                File::move($caminhoImagemUnica, $caminhoFinal);
-                
-                File::deleteDirectory($pastaTemp); // Limpa o lixo
-                
-                return response()->download($caminhoFinal, $nomeImagemFinal)->deleteFileAfterSend(true);
+                return response()->download($caminhoFinal, $imagem['nome_zip'])->deleteFileAfterSend(true);
             } 
             
             // ========================================================
-            // CENÁRIO 2: VÁRIAS PÁGINAS (Cria o ZIP)
+            // CENÁRIO 2: Múltiplas imagens (Cria o ZIP final)
             // ========================================================
             else {
-                $caminhoZip = storage_path('app/' . $nomeOriginal . '_imagens.zip');
+                // Se mandou vários PDFs, o Zip chama-se "Lote_PDFs", se mandou só 1, leva o nome do PDF original
+                $nomeDoZip = count($pdfs) > 1 ? 'Lote_PDFs_Imagens.zip' : pathinfo($pdfs[0]->getClientOriginalName(), PATHINFO_FILENAME) . '_imagens.zip';
+                $caminhoZip = storage_path('app/' . $nomeDoZip);
 
                 $zip = new ZipArchive();
                 $zip->open($caminhoZip, ZipArchive::CREATE | ZipArchive::OVERWRITE);
 
-                // Adiciona todas as imagens que o Python gerou ao ZIP
-                foreach ($arquivos as $indice => $arquivo) {
-                    $numeroReal = $indice + 1;
-                    $nomeImagem = $nomeOriginal . '_pag_' . $numeroReal . '.' . $formato;
-                    $zip->addFile($arquivo->getPathname(), $nomeImagem);
+                foreach ($todasImagens as $img) {
+                    $zip->addFile($img['caminho_real'], $img['nome_zip']);
                 }
 
                 $zip->close();
-                File::deleteDirectory($pastaTemp); // Limpa o lixo
+                File::deleteDirectory($pastaTempBase); // Limpeza de lixo
 
                 return response()->download($caminhoZip)->deleteFileAfterSend(true);
             }
 
         } catch (\Exception $e) {
-            // Limpeza de emergência caso algo corra mal
-            if (isset($pastaTemp) && File::exists($pastaTemp)) File::deleteDirectory($pastaTemp);
+            // Limpeza de emergência
+            if (isset($pastaTempBase) && File::exists($pastaTempBase)) File::deleteDirectory($pastaTempBase);
             if (isset($caminhoZip) && File::exists($caminhoZip)) File::delete($caminhoZip);
 
-            return back()->withErrors(['Erro ao processar ficheiro: ' . $e->getMessage()]);
+            // Devolve um Erro 500 para o JavaScript (Fetch) apanhar bonitinho
+            return response()->json(['message' => 'Erro ao processar: ' . $e->getMessage()], 500);
         }
     }
 }

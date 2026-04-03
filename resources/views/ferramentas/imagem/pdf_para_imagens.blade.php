@@ -4,7 +4,7 @@
 
 @section('content_header')
     <h1><i class="fas fa-file-export text-primary mr-2"></i> Converter PDF em Imagens</h1>
-    <p class="text-muted mt-2">Extraia as páginas do seu PDF como imagens sem trancar a página.</p>
+    <p class="text-muted mt-2">Extraia as páginas de um ou mais PDFs como imagens sem trancar a página.</p>
 @stop
 
 @section('content')
@@ -46,12 +46,13 @@
 
                     {{-- 1. ÁREA DE UPLOAD (DRAG & DROP) --}}
                     <div class="form-group mb-4">
-                        <label>1. Selecione o ficheiro PDF</label>
+                        <label>1. Selecione os ficheiros PDF</label>
                         <div class="area-upload" id="areaUpload">
-                            <input type="file" id="pdf" name="pdf" accept=".pdf" required hidden>
+                            {{-- Repare no "multiple" e nos "[]" no name --}}
+                            <input type="file" id="pdfs" name="pdfs[]" accept=".pdf" multiple hidden>
                             <i class="fas fa-cloud-upload-alt"></i>
-                            <h5 class="text-dark font-weight-bold">Clique ou arraste o seu PDF aqui</h5>
-                            <p id="nomeFicheiro" class="text-muted mb-0">Nenhum ficheiro selecionado (Máx: 20MB)</p>
+                            <h5 class="text-dark font-weight-bold">Clique ou arraste os seus PDFs aqui</h5>
+                            <p id="nomeFicheiro" class="text-muted mb-0">Nenhum ficheiro selecionado (Máx: 20MB por PDF)</p>
                         </div>
                     </div>
 
@@ -75,13 +76,13 @@
                     {{-- 3. BOTÃO DE SUBMIT E LOADING --}}
                     <div class="form-group mt-5 text-center">
                         <button type="submit" id="btnSubmit" class="btn btn-primary btn-lg shadow-sm px-5">
-                            <i class="fas fa-magic mr-2"></i> Converter Agora
+                            <i class="fas fa-magic mr-2"></i> Converter Lote
                         </button>
 
                         <div id="areaLoading" style="display: none;">
                             <button class="btn btn-primary btn-lg px-5" type="button" disabled>
                                 <span class="spinner-border spinner-border-sm mr-2" role="status" aria-hidden="true"></span>
-                                A processar o seu PDF...
+                                A processar os seus PDFs...
                             </button>
                             <p class="text-success font-weight-bold mt-3"><i class="fas fa-cogs"></i> O Python está a trabalhar, por favor aguarde!</p>
                         </div>
@@ -98,7 +99,7 @@
 @section('js')
 <script>
     const areaUpload = document.getElementById('areaUpload');
-    const inputPdf = document.getElementById('pdf');
+    const inputPdf = document.getElementById('pdfs'); // <-- Corrigido para 'pdfs'
     const txtNomeFicheiro = document.getElementById('nomeFicheiro');
     const formPdf = document.getElementById('formPdf');
     const btnSubmit = document.getElementById('btnSubmit');
@@ -106,11 +107,25 @@
     const mensagemErro = document.getElementById('mensagemErro');
 
     // Clicar na área abre o explorador
-    areaUpload.addEventListener('click', () => inputPdf.click());
+    areaUpload.addEventListener('click', () => {
+        inputPdf.click();
+    });
+
+    // Impede que o clique no próprio input dispare a área novamente
+    inputPdf.addEventListener('click', (e) => {
+        e.stopPropagation();
+    });
 
     // Efeitos de Drag & Drop
-    areaUpload.addEventListener('dragover', (e) => { e.preventDefault(); areaUpload.classList.add('dragover'); });
-    areaUpload.addEventListener('dragleave', () => areaUpload.classList.remove('dragover'); );
+    areaUpload.addEventListener('dragover', (e) => { 
+        e.preventDefault(); 
+        areaUpload.classList.add('dragover'); 
+    });
+    
+    areaUpload.addEventListener('dragleave', () => {
+        areaUpload.classList.remove('dragover');
+    });
+    
     areaUpload.addEventListener('drop', (e) => {
         e.preventDefault();
         areaUpload.classList.remove('dragover');
@@ -122,9 +137,16 @@
 
     inputPdf.addEventListener('change', atualizarInterface);
 
+    // <-- A NOVA FUNÇÃO INTELIGENTE QUE CONTA OS FICHEIROS -->
     function atualizarInterface() {
-        if (inputPdf.files.length > 0) {
+        const numArquivos = inputPdf.files.length;
+        
+        if (numArquivos === 1) {
             txtNomeFicheiro.innerHTML = `<span class="text-success font-weight-bold"><i class="fas fa-check-circle"></i> ${inputPdf.files[0].name} pronto!</span>`;
+        } else if (numArquivos > 1) {
+            txtNomeFicheiro.innerHTML = `<span class="text-success font-weight-bold"><i class="fas fa-check-double"></i> ${numArquivos} PDFs selecionados!</span>`;
+        } else {
+            txtNomeFicheiro.innerHTML = 'Nenhum ficheiro selecionado (Máx: 20MB por PDF)';
         }
     }
 
@@ -153,7 +175,9 @@
             });
 
             if (!response.ok) {
-                throw new Error('Ocorreu um erro no servidor ou o ficheiro é muito pesado.');
+                // Tenta apanhar a mensagem de erro específica do Laravel, se houver
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(errorData.message || 'Ocorreu um erro no servidor. Verifique se o Python está configurado corretamente.');
             }
 
             // Descobre qual o nome do ficheiro que o Laravel mandou (.zip ou .jpg)
@@ -186,6 +210,10 @@
             // SUCESSO OU ERRO: Restaura o botão e esconde o loading!
             areaLoading.style.display = 'none';
             btnSubmit.style.display = 'inline-block';
+            
+            // Opcional: Descomente as duas linhas abaixo se quiser limpar a caixa após baixar
+            // inputPdf.value = '';
+            // atualizarInterface();
         }
     });
 </script>
