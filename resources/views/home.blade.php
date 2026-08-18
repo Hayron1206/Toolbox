@@ -1,11 +1,12 @@
 @extends('adminlte::page')
 
-@section('title', 'Caixa de Ferramentas')
+@section('title', 'Toolbox')
 
 @section('content_header')
-    <div class="d-flex justify-content-between align-items-center">
+<br>
+    <div class="d-flex justify-content-center align-items-center text-center">
         <div>
-            <h1 class="font-weight-bold text-dark"><i class="fas fa-toolbox text-primary mr-2"></i> Caixa de Ferramentas</h1>
+            <h1 class="font-weight-bold text-dark"><i class="fas fa-toolbox text-primary mr-2"></i><b>Toolbox</b></h1>
             <p class="text-muted mt-1">Bem-vindo(a)! O seu canivete suíço de processamento de dados.</p>
         </div>
     </div>
@@ -109,6 +110,18 @@
                 </div>
             </div>
         </a>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+        
+            <div class="card tool-card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="tool-icon-wrapper"><i class="fas fa-qrcode fa-3x text-dark"></i></div>
+                    <h5 class="font-weight-bold mt-3 text-dark">QR Code</h5>
+                    <p class="text-muted small mb-0">Gere códigos QR para links ou textos e descarregue a imagem.</p>
+                </div>
+            </div>
+       
     </div>
 
 
@@ -245,15 +258,7 @@
         <hr class="mt-0">
     </div>
 
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        <div class="card tool-card card-disabled h-100">
-            <div class="card-body text-center p-4">
-                <div class="tool-icon-wrapper"><i class="fas fa-qrcode fa-3x text-dark"></i></div>
-                <h5 class="font-weight-bold mt-3 text-dark">QR Code</h5>
-                <p class="text-muted small mb-0">Gere códigos QR para links ou textos e descarregue a imagem.</p>
-            </div>
-        </div>
-    </div>
+    
 
     <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
         <div class="card tool-card card-disabled h-100">
