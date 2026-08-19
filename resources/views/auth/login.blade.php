@@ -9,7 +9,7 @@
     <div class="login-logo">
         <a href="{{ url('/') }}" style="display: flex; align-items: center; justify-content: center; gap: 15px; text-decoration: none;">
             <img src="{{ asset('vendor/adminlte/dist/img/logotoolbox.png') }}" alt="Logo" style="max-height: 60px; width: auto;">
-            <span style="color: #495057; font-size: 1.8rem;"><b>Caixa de</b> Ferramentas</span>
+            <span style="color: #495057; font-size: 1.8rem;"><b>TOOL</b>BOX</span>
         </a>
     </div>
     
