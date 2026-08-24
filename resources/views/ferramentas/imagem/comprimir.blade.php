@@ -20,7 +20,11 @@
 
 <div class="row">
     <div class="col-md-8">
-        
+        <div class="card card-primary card-outline shadow-sm">
+            <div class="card-header">
+                <h3 class="card-title">Escolha a imagem e ajuste a qualidade</h3>
+            </div>
+            <div class="card-body">
         <form action="{{ route('ferramentas.imagem.comprimir.post') }}" method="POST" enctype="multipart/form-data" id="form-img-comp">
             @csrf
             
@@ -75,6 +79,8 @@
                 </button>
             </div>
         </form>
+            </div>
+        </div>
 
     </div>
 </div>

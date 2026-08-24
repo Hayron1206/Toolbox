@@ -4,12 +4,17 @@
 
 @section('content_header')
     <h1><i class="fas fa-broom mr-2"></i> Limpador de Caracteres Especiais</h1>
+    <p class="text-muted mt-2">Limpe caracteres especiais e normalize o texto informado.</p>
 @stop
 
 @section('content')
 <div class="row">
     <div class="col-md-12">
-            
+        <div class="card card-primary card-outline shadow-sm">
+            <div class="card-header">
+                <h3 class="card-title">Limpe e normalize o seu texto</h3>
+            </div>
+            <div class="card-body p-4">
             <form action="{{ route('ferramentas.texto.limpador.post') }}" method="POST">
                 @csrf
                 <div class="row">
@@ -48,6 +53,8 @@
                     
                 </div>
             </form>
+            </div>
+        </div>
     </div>
 </div>
 @stop

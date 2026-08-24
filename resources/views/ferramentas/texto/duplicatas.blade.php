@@ -4,12 +4,13 @@
 
 @section('content_header')
     <h1><i class="fas fa-copy mr-2 text-primary"></i> Remover Linhas Duplicadas</h1>
+    <p class="text-muted mt-2">Remova itens repetidos de uma lista preservando o conteúdo útil.</p>
 @stop
 
 @section('content')
 <div class="row">
     <div class="col-md-12">
-        <div class="card shadow-sm">
+        <div class="card card-primary card-outline shadow-sm">
             <div class="card-body p-4">
                 
                 @if(isset($totalRemovidas))

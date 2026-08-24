@@ -4,6 +4,7 @@
 
 @section('content_header')
     <h1><i class="fas fa-file-pdf mr-2 text-danger"></i> Juntar PDFs</h1>
+    <p class="text-muted mt-2">Una vários ficheiros PDF em um único documento na ordem selecionada.</p>
 @stop
 
 @section('content')
@@ -19,7 +20,7 @@
         @endif
 
         {{-- Caixa Branca Simples (Sem o componente x-adminlte-card) --}}
-        <div class="card shadow-sm">
+        <div class="card card-primary card-outline shadow-sm">
             <div class="card-body p-4">
                 
                 {{-- Título interno para manter o contexto --}}

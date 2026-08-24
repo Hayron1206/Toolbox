@@ -57,8 +57,8 @@ Route::middleware(['auth'])->group(function () {
         Route::post('/imagem/pdf-para-imagens', [ImagemController::class, 'processarPdfParaImagens'])->name('imagem.pdf_para_imagens.post');
 
         // --- UTILITÁRIOS ---
-        Route::get('/utilitarios/qrcode', function() { return 'Página QR Code'; })->name('utilitarios.qrcode');
-        Route::get('/utilitarios/hash', function() { return 'Página Hash'; })->name('utilitarios.hash');
+        Route::view('/utilitarios/qrcode', 'ferramentas.utilitarios.qrcode')->name('utilitarios.qrcode');
+        Route::view('/utilitarios/hash', 'ferramentas.utilitarios.hash')->name('utilitarios.hash');
         Route::get('/utilitarios/renomeador', function() { return 'Página Renomeador'; })->name('utilitarios.renomeador');
         Route::get('/utilitarios/organizador', function() { return 'Página Organizador'; })->name('utilitarios.organizador');
 

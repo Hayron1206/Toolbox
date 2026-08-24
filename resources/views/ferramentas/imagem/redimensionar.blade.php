@@ -3,13 +3,14 @@
 @section('title', 'Redimensionar Imagem')
 
 @section('content_header')
-    <h1><i class="fas fa-compress text-primary"></i> Redimensionar Imagem</h1>
+    <h1><i class="fas fa-compress text-primary mr-2"></i> Redimensionar Imagem</h1>
+    <p class="text-muted mt-2">Altere as dimensões de uma imagem mantendo o controle sobre o tamanho final.</p>
 @stop
 
 @section('content')
 <div class="row">
     <div class="col-md-8">
-        <div class="card card-outline card-primary">
+        <div class="card card-primary card-outline shadow-sm">
             <div class="card-header">
                 <h3 class="card-title">Altere a largura e altura da sua imagem</h3>
             </div>

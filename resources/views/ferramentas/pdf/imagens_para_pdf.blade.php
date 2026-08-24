@@ -44,7 +44,11 @@
 
 <div class="row">
     <div class="col-12">
-        
+        <div class="card card-primary card-outline shadow-sm">
+            <div class="card-header">
+                <h3 class="card-title">Configure e gere o seu PDF</h3>
+            </div>
+            <div class="card-body">
         <form action="{{ route('ferramentas.pdf.imagens_para_pdf.post') }}" method="POST" enctype="multipart/form-data" id="form-img-pdf">
             @csrf
             
@@ -127,6 +131,8 @@
             </div>
 
         </form>
+            </div>
+        </div>
 
     </div>
 </div>

@@ -4,6 +4,7 @@
 
 @section('content_header')
     <h1><i class="fas fa-layer-group mr-2 text-primary"></i> Separador de Listas em Grupos</h1>
+    <p class="text-muted mt-2">Divida uma lista em grupos com a quantidade de itens que escolher.</p>
 @stop
 
 @section('content')
@@ -16,7 +17,7 @@
             </x-adminlte-alert>
         @endif
 
-        <div class="card shadow-sm">
+        <div class="card card-primary card-outline shadow-sm">
             <div class="card-body p-4">
                 
                 <form action="{{ route('ferramentas.texto.separador.post') }}" method="POST">

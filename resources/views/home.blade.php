@@ -112,18 +112,6 @@
         </a>
     </div>
 
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        
-            <div class="card tool-card h-100">
-                <div class="card-body text-center p-4">
-                    <div class="tool-icon-wrapper"><i class="fas fa-qrcode fa-3x text-dark"></i></div>
-                    <h5 class="font-weight-bold mt-3 text-dark">QR Code</h5>
-                    <p class="text-muted small mb-0">Gere códigos QR para links ou textos e descarregue a imagem.</p>
-                </div>
-            </div>
-       
-    </div>
-
 
     {{-- ==========================================
          GRUPO 2: PDFs
@@ -261,13 +249,25 @@
     
 
     <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        <div class="card tool-card card-disabled h-100">
+        <div class="card tool-cardhttp://toolbox.test/ferramentas/imagem/pdf-para-imagens h-100">
             <div class="card-body text-center p-4">
                 <div class="tool-icon-wrapper"><i class="fas fa-fingerprint fa-3x text-secondary"></i></div>
                 <h5 class="font-weight-bold mt-3 text-dark">Hash MD5/SHA256</h5>
                 <p class="text-muted small mb-0">Valide a integridade de ficheiros comparando as suas assinaturas digitais.</p>
             </div>
         </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+        <a href="{{ route('ferramentas.utilitarios.qrcode') }}" class="tool-link">
+            <div class="card tool-card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="tool-icon-wrapper"><i class="fas fa-qrcode fa-3x text-dark"></i></div>
+                    <h5 class="font-weight-bold mt-3 text-dark">QR Code</h5>
+                    <p class="text-muted small mb-0">Gere códigos QR para links ou textos e descarregue a imagem.</p>
+                </div>
+            </div>
+        </a>
     </div>
 
 </div>

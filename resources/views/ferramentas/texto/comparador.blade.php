@@ -4,13 +4,14 @@
 
 @section('content_header')
     <h1><i class="fas fa-not-equal mr-2 text-primary"></i> Comparador de Listas</h1>
+    <p class="text-muted mt-2">Compare duas listas e identifique itens exclusivos ou compartilhados.</p>
 @stop
 
 @section('content')
 <div class="row">
     <div class="col-md-12">
         
-        <div class="card shadow-sm">
+        <div class="card card-primary card-outline shadow-sm">
             <div class="card-body p-4">
                 
                 <form action="{{ route('ferramentas.texto.comparador.post') }}" method="POST">
