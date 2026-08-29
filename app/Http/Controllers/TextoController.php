@@ -107,4 +107,51 @@ class TextoController extends Controller{
             'itensUnicosLista2' => $itensUnicosLista2
         ]);
     }
+
+    // Processa a remoção de duplicatas
+    public function processarDuplicatas(Request $request){
+        $texto = $request->input('texto_input', '');
+        $ignorarCaixa = $request->has('ignorar_caixa');
+        $removerEmBranco = $request->has('remover_em_branco');
+
+        if (trim($texto) === '') {
+            return back()->with('error', 'Por favor, insira algum texto.');
+        }
+
+        $linhas = explode("\n", str_replace("\r", "", $texto));
+        $itens = array_map('trim', $linhas);
+
+        $vistos = [];
+        $resultado = [];
+        $totalRemovidas = 0;
+
+        foreach ($itens as $item) {
+            $chave = $ignorarCaixa ? mb_strtolower($item, 'UTF-8') : $item;
+
+            if ($removerEmBranco && $item === '') {
+                $totalRemovidas++;
+                continue;
+            }
+
+            if ($chave === '' && !$removerEmBranco) {
+                // permitir linhas em branco, tratadas normalmente for duplicates
+            }
+
+            if (array_key_exists($chave, $vistos)) {
+                $totalRemovidas++;
+                continue;
+            }
+
+            $vistos[$chave] = true;
+            $resultado[] = $item;
+        }
+
+        $textoLimpo = implode("\n", $resultado);
+
+        return view('ferramentas.texto.duplicatas', [
+            'textoOriginal' => $texto,
+            'textoLimpo' => $textoLimpo,
+            'totalRemovidas' => $totalRemovidas
+        ]);
+    }
 }
