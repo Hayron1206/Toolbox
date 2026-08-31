@@ -3,8 +3,10 @@
 @section('title', 'Comprimir Imagem')
 
 @section('content_header')
-    <h1><i class="fas fa-compress-arrows-alt text-primary mr-2"></i> Comprimir Imagem</h1>
-    <p class="text-muted mt-2">Reduza o tamanho do ficheiro da sua imagem ajustando a qualidade.</p>
+    <div class="d-flex align-items-center mt-3 ml-3">
+        <h1 class="mb-0"><i class="fas fa-compress-arrows-alt text-primary mr-2"></i> Comprimir Imagem</h1>
+    </div>
+    <p class="text-muted mt-2 ml-3">Reduza o tamanho do ficheiro da sua imagem ajustando a qualidade.</p>
 @stop
 
 @section('content')

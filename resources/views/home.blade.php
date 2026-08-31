@@ -3,11 +3,10 @@
 @section('title', 'Toolbox')
 
 @section('content_header')
-<br>
-    <div class="d-flex justify-content-center align-items-center text-center">
+    <div class="d-flex align-items-center mt-3 ml-3">
         <div>
-            <h1 class="font-weight-bold text-dark"><i class="fas fa-toolbox text-primary mr-2"></i><b>Toolbox</b></h1>
-            <p class="text-muted mt-1">Bem-vindo(a)! O seu canivete suíço de processamento de dados.</p>
+            <h1 class="font-weight-bold text-dark mb-0"><i class="fas fa-toolbox text-primary mr-2"></i><b>Toolbox</b></h1>
+            <p class="text-muted mt-1 mb-0">Bem-vindo(a)! O seu canivete suíço de processamento de dados.</p>
         </div>
     </div>
 @stop

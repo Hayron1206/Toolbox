@@ -3,8 +3,10 @@
 @section('title', 'Comparador de Listas')
 
 @section('content_header')
-    <h1><i class="fas fa-not-equal mr-2 text-primary"></i> Comparador de Listas</h1>
-    <p class="text-muted mt-2">Compare duas listas e identifique itens exclusivos ou compartilhados.</p>
+    <div class="d-flex align-items-center mt-3 ml-3">
+        <h1 class="mb-0"><i class="fas fa-not-equal mr-2 text-primary"></i> Comparador de Listas</h1>
+    </div>
+    <p class="text-muted mt-2 ml-3">Compare duas listas e identifique itens exclusivos ou compartilhados.</p>
 @stop
 
 @section('content')

@@ -3,8 +3,10 @@
 @section('title', 'Separador de Listas')
 
 @section('content_header')
-    <h1><i class="fas fa-layer-group mr-2 text-primary"></i> Separador de Listas em Grupos</h1>
-    <p class="text-muted mt-2">Divida uma lista em grupos com a quantidade de itens que escolher.</p>
+    <div class="d-flex align-items-center mt-3 ml-3">
+        <h1 class="mb-0"><i class="fas fa-layer-group mr-2 text-primary"></i> Separador de Listas em Grupos</h1>
+    </div>
+    <p class="text-muted mt-2 ml-3">Divida uma lista em grupos com a quantidade de itens que escolher.</p>
 @stop
 
 @section('content')

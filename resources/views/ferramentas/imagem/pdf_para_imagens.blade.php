@@ -3,8 +3,10 @@
 @section('title', 'PDF para Imagens')
 
 @section('content_header')
-    <h1><i class="fas fa-file-export text-primary mr-2"></i> Converter PDF em Imagens</h1>
-    <p class="text-muted mt-2">Extraia as páginas de um ou mais PDFs como imagens sem trancar a página.</p>
+    <div class="d-flex align-items-center mt-3 ml-3">
+        <h1 class="mb-0"><i class="fas fa-file-export text-primary mr-2"></i> Converter PDF em Imagens</h1>
+    </div>
+    <p class="text-muted mt-2 ml-3">Extraia as páginas de um ou mais PDFs como imagens sem trancar a página.</p>
 @stop
 
 @section('content')

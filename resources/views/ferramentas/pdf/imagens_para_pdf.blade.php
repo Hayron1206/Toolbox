@@ -3,8 +3,10 @@
 @section('title', 'Imagens para PDF')
 
 @section('content_header')
-    <h1><i class="fas fa-file-image text-danger mr-2"></i> Converter Imagens em PDF</h1>
-    <p class="text-muted mt-2">Selecione múltiplas imagens para unir num único documento PDF.</p>
+    <div class="d-flex align-items-center mt-3 ml-3">
+        <h1 class="mb-0"><i class="fas fa-file-image text-danger mr-2"></i> Converter Imagens em PDF</h1>
+    </div>
+    <p class="text-muted mt-2 ml-3">Selecione múltiplas imagens para unir num único documento PDF.</p>
 @stop
 
 @section('content')
