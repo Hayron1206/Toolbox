@@ -42,6 +42,121 @@
         position: relative;
         z-index: 20; 
     }
+
+    .image-order-list {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 12px;
+        padding: 0;
+        list-style: none;
+    }
+
+    .image-file-item {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+        border: 1px solid #e5e7eb;
+        border-radius: 10px;
+        background: #fff;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+        transition: all 0.2s ease;
+        position: relative;
+    }
+
+    .image-file-item:hover {
+        border-color: #28a745;
+        box-shadow: 0 6px 12px rgba(40, 167, 69, 0.12);
+    }
+
+    .image-thumb {
+        width: 100%;
+        height: 180px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+        background: linear-gradient(135deg, #f8f9fa 0%, #eef2f7 100%);
+        border: 1px solid #e9ecef;
+        overflow: hidden;
+    }
+
+    .image-thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .image-file-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        width: 100%;
+    }
+
+    .image-file-name-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+        position: relative;
+        border-radius: 6px;
+        background: transparent;
+        padding: 2px 4px;
+        min-height: 18px;
+        height: 22px;
+    }
+
+    .image-file-name {
+        display: inline-block;
+        white-space: nowrap;
+        min-width: 100%;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        animation: image-marquee 20s linear infinite;
+    }
+
+    @keyframes image-marquee {
+        0% {
+            transform: translateX(0%);
+        }
+        100% {
+            transform: translateX(-20%);
+        }
+    }
+
+    .image-file-size {
+        font-size: 0.72rem;
+        color: #6c757d;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .image-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 6px;
+        width: 100%;
+    }
+
+    .image-delete-btn {
+        border: none;
+        background: transparent;
+        color: #dc3545;
+        font-size: 1rem;
+        line-height: 1;
+        padding: 4px 6px;
+        border-radius: 6px;
+    }
+
+    .image-delete-btn:hover {
+        background: rgba(220, 53, 69, 0.08);
+    }
+
+    .image-order-list .list-group-item {
+        grid-column: 1 / -1;
+    }
 </style>
 
 <div class="row">
@@ -65,9 +180,7 @@
             @endif
 
             <div class="row">
-                {{-- LADO ESQUERDO: Formulário e Botões --}}
-                <div class="col-md-6">
-                    
+                <div class="col-12">
                     {{-- 1. CAMPO: Título do Ficheiro --}}
                     <div class="form-group mb-3">
                         <label for="nome_arquivo">Nome do Ficheiro Final (Opcional)</label>
@@ -80,20 +193,28 @@
                         <small class="text-muted">Se deixar em branco: <b>img_para_pdf.pdf</b></small>
                     </div>
 
+                    <div class="form-group mb-3">
+                        <label for="margem"><i class="fa fa-arrows-v mr-2"></i>Margem da página</label>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text"><i class="fa fa-crop"></i></span>
+                            </div>
+                            <select class="form-control" id="margem" name="margem">
+                                <option value="pequena">Pequena</option>
+                                <option value="grande">Grande</option>
+                                <option value="nenhuma">Sem margem</option>
+                            </select>
+                        </div>
+                    </div>
+
                     {{-- 2. CAMPO: Input de Imagens ILUSIONISTA --}}
                     <div class="form-group mb-4">
                         <label for="imagens">Escolha as Imagens (Selecione várias)</label>
-                        
-                        {{-- Container com a classe CSS customizada --}}
+
                         <div class="input-group custom-file-upload">
-                            
-                            {{-- O INPUT REAL (Invisível por cima) --}}
                             <input type="file" id="imagens" name="imagens[]" accept="image/*" multiple required>
-                            
-                            {{-- O INPUT FALSO (O que o utilizador vê) --}}
                             <input type="text" class="form-control form-control-falso" id="input-falso-texto" readonly placeholder="Clique para selecionar imagens do PC...">
 
-                            {{-- Botão de Lixo --}}
                             <div class="input-group-append" style="cursor: pointer;" onclick="limparArquivos()" title="Limpar Tudo">
                                 <span class="input-group-text bg-white text-danger">
                                     <i class="fa fa-trash"></i>
@@ -115,17 +236,17 @@
                     {{-- 4. BOTÃO CONVERTER --}}
                     <div class="form-group mt-3">
                         <button type="submit" id="btn-submit" class="btn btn-success shadow-sm">
-                            <i class="fa fa-file-pdf mr-1"></i> Converter para PDF
+                            <i class="fa fa-file-pdf mr-2"></i> Converter para PDF
                         </button>
                     </div>
-
                 </div>
+            </div>
 
-                {{-- LADO DIREITO: Lista de Arquivos --}}
-                <div class="col-md-6">
-                    <div class="form-group h-100">
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="form-group mb-0">
                         <label>Imagens Selecionadas na Fila:</label>
-                        <ul id="lista-arquivos" class="list-group shadow-sm" style="height: 250px; max-height: 250px; overflow-y: auto;">
+                        <ul id="lista-arquivos" class="list-group shadow-sm image-order-list" style="min-height: 250px; max-height: 420px; overflow-y: auto;">
                             <li class="list-group-item text-muted text-center bg-light mt-4" style="border: none;">Nenhuma imagem selecionada ainda.</li>
                         </ul>
                     </div>
@@ -142,86 +263,215 @@
 
 @section('js')
 <script>
-    // Conecta o evento de mudança do input real ao JavaScript
-    document.getElementById('imagens').addEventListener('change', mostrarArquivos);
+    const inputImagem = document.getElementById('imagens');
+    const inputFalso = document.getElementById('input-falso-texto');
+    const listaArquivos = document.getElementById('lista-arquivos');
+    const formImgPdf = document.getElementById('form-img-pdf');
+    const rotacoesPorIndice = new Map();
+
+    if (inputImagem) {
+        inputImagem.addEventListener('change', mostrarArquivos);
+    }
+
+    function refreshInputFilesFromList(files) {
+        const dataTransfer = new DataTransfer();
+        files.forEach(file => dataTransfer.items.add(file));
+        inputImagem.files = dataTransfer.files;
+    }
+
+    async function criarArquivoRotacionado(file, graus) {
+        if (graus % 360 === 0) {
+            return file;
+        }
+
+        const url = URL.createObjectURL(file);
+        const image = await new Promise((resolve, reject) => {
+            const img = new Image();
+            img.onload = () => resolve(img);
+            img.onerror = reject;
+            img.src = url;
+        });
+
+        const canvas = document.createElement('canvas');
+        const context = canvas.getContext('2d');
+
+        const isVertical = Math.abs(graus) % 180 !== 0;
+        canvas.width = isVertical ? image.height : image.width;
+        canvas.height = isVertical ? image.width : image.height;
+
+        context.translate(canvas.width / 2, canvas.height / 2);
+        context.rotate((graus * Math.PI) / 180);
+        context.drawImage(image, -image.width / 2, -image.height / 2);
+
+        const formato = file.type || 'image/png';
+        const blob = await new Promise((resolve) => {
+            canvas.toBlob(resolve, formato, 0.95);
+        });
+
+        return new File([blob], file.name, {
+            type: formato,
+            lastModified: Date.now()
+        });
+    }
+
+    async function rotacionarImagem(index, sentido = 1) {
+        const arquivos = Array.from(inputImagem.files);
+        const grauAtual = rotacoesPorIndice.get(index) || 0;
+        const novoGrau = (grauAtual + (sentido * 90) + 360) % 360;
+        rotacoesPorIndice.set(index, novoGrau);
+
+        const arquivoAtual = arquivos[index];
+        if (!arquivoAtual) return;
+
+        const arquivoRotado = await criarArquivoRotacionado(arquivoAtual, novoGrau);
+        arquivos[index] = arquivoRotado;
+        refreshInputFilesFromList(arquivos);
+
+        const itemAtual = listaArquivos.querySelectorAll('.image-file-item')[index];
+        if (!itemAtual) return;
+
+        const imgAtual = itemAtual.querySelector('img');
+        if (imgAtual) {
+            imgAtual.style.transform = `rotate(${novoGrau}deg)`;
+            imgAtual.src = URL.createObjectURL(arquivoRotado);
+        }
+    }
 
     function mostrarArquivos() {
-        const inputReal = document.getElementById('imagens');
-        const inputFalso = document.getElementById('input-falso-texto');
-        const lista = document.getElementById('lista-arquivos');
-        
-        lista.innerHTML = ''; 
-        
-        // Se não tiver ficheiros, volta ao placeholder
-        if (!inputReal.files || inputReal.files.length === 0) {
-            lista.innerHTML = '<li class="list-group-item text-muted text-center bg-light mt-4" style="border: none;">Nenhuma imagem selecionada ainda.</li>';
-            inputFalso.value = ''; // Limpa o texto falso e mostra o placeholder
+        listaArquivos.innerHTML = '';
+
+        if (!inputImagem.files || inputImagem.files.length === 0) {
+            listaArquivos.innerHTML = '<li class="list-group-item text-muted text-center bg-light mt-4" style="border: none;">Nenhuma imagem selecionada ainda.</li>';
+            inputFalso.value = '';
             return;
         }
 
-        // Atualiza o texto do input falso com a quantidade de ficheiros (igual ao AdminLTE)
-        inputFalso.value = inputReal.files.length + ' ficheiro(s) selecionado(s)';
-        // Mudar a cor do texto para preto para indicar que tem algo
-        inputFalso.style.color = '#495057'; 
+        inputFalso.value = inputImagem.files.length + ' ficheiro(s) selecionado(s)';
+        inputFalso.style.color = '#495057';
 
-        // Preenche a lista do lado direito
-        for (let i = 0; i < inputReal.files.length; i++) {
+        Array.from(inputImagem.files).forEach((file, index) => {
+            const grauAtual = rotacoesPorIndice.get(index) || 0;
             const li = document.createElement('li');
-            li.className = 'list-group-item py-2 text-sm';
-            
-            const tamanhoMB = (inputReal.files[i].size / (1024 * 1024)).toFixed(2);
-            
-            li.innerHTML = `<i class="fa fa-image text-primary mr-2"></i> <b>${inputReal.files[i].name}</b> <span class="float-right text-muted">${tamanhoMB} MB</span>`;
-            lista.appendChild(li);
-        }
+            li.className = 'image-file-item';
+
+            const thumb = document.createElement('div');
+            thumb.className = 'image-thumb';
+
+            const img = document.createElement('img');
+            img.src = URL.createObjectURL(file);
+            img.alt = file.name;
+            img.style.transform = `rotate(${grauAtual}deg)`;
+            img.style.objectFit = 'contain';
+            img.style.background = '#f8f9fa';
+            thumb.appendChild(img);
+
+            const meta = document.createElement('div');
+            meta.className = 'image-file-meta';
+
+            const nomeWrap = document.createElement('div');
+            nomeWrap.className = 'image-file-name-wrap';
+
+            const nome = document.createElement('span');
+            nome.className = 'image-file-name';
+            nome.textContent = file.name;
+            nomeWrap.appendChild(nome);
+
+            const tamanho = document.createElement('span');
+            tamanho.className = 'image-file-size';
+            tamanho.textContent = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+
+            const acciones = document.createElement('div');
+            acciones.className = 'image-actions';
+
+            const btRotacionar = document.createElement('button');
+            btRotacionar.type = 'button';
+            btRotacionar.className = 'btn btn-sm btn-outline-secondary';
+            btRotacionar.title = 'Girar imagem';
+            btRotacionar.setAttribute('aria-label', 'Girar imagem');
+            btRotacionar.innerHTML = '<i class="fas fa-redo-alt"></i>';
+            btRotacionar.addEventListener('click', function () {
+                rotacionarImagem(index, 1);
+            });
+
+            const deleteBtn = document.createElement('button');
+            deleteBtn.type = 'button';
+            deleteBtn.className = 'image-delete-btn';
+            deleteBtn.title = 'Remover imagem';
+            deleteBtn.setAttribute('aria-label', 'Remover imagem');
+            deleteBtn.innerHTML = '<i class="fa fa-trash"></i>';
+            deleteBtn.addEventListener('click', function () {
+                const filesArray = Array.from(inputImagem.files);
+                filesArray.splice(index, 1);
+                rotacoesPorIndice.delete(index);
+                for (let i = index; i < filesArray.length; i++) {
+                    if (rotacoesPorIndice.has(i + 1)) {
+                        rotacoesPorIndice.set(i, rotacoesPorIndice.get(i + 1));
+                        rotacoesPorIndice.delete(i + 1);
+                    }
+                }
+                refreshInputFilesFromList(filesArray);
+                mostrarArquivos();
+            });
+
+            meta.appendChild(nomeWrap);
+            meta.appendChild(tamanho);
+
+            acciones.appendChild(btRotacionar);
+            acciones.appendChild(deleteBtn);
+            meta.appendChild(acciones);
+
+            li.appendChild(thumb);
+            li.appendChild(meta);
+            listaArquivos.appendChild(li);
+        });
     }
 
     function limparArquivos() {
-        // Reseta o formulário
-        document.getElementById('form-img-pdf').reset();
-        // Força a atualização visual da lista e do input falso
-        mostrarArquivos(); 
-        // Restaura a cor cinza do placeholder no input falso
-        document.getElementById('input-falso-texto').style.color = '#6c757d';
+        formImgPdf.reset();
+        rotacoesPorIndice.clear();
+        mostrarArquivos();
+        inputFalso.style.color = '#6c757d';
     }
 
-    // --- LÓGICA DO BOTÃO SUBMIT ---
-    document.getElementById('form-img-pdf').addEventListener('submit', function(e) {
-        if(document.getElementById('imagens').files.length === 0) return;
+    if (formImgPdf) {
+        formImgPdf.addEventListener('submit', function(e) {
+            if (inputImagem.files.length === 0) return;
 
-        document.getElementById('btn-submit').classList.add('d-none');
-        document.getElementById('area-progresso').classList.remove('d-none');
+            e.preventDefault();
 
-        let barra = document.getElementById('barra-progresso');
-        let texto = document.getElementById('texto-progresso');
-        let width = 0;
+            const btnSubmit = document.getElementById('btn-submit');
+            const areaProgresso = document.getElementById('area-progresso');
+            const barra = document.getElementById('barra-progresso');
+            const texto = document.getElementById('texto-progresso');
 
-        let intervalo = setInterval(function() {
-            if (width >= 90) {
-                clearInterval(intervalo);
-            } else {
-                width += Math.floor(Math.random() * 15) + 5; 
-                if(width > 90) width = 90;
-                
+            btnSubmit.disabled = true;
+            btnSubmit.classList.add('disabled');
+            areaProgresso.classList.remove('d-none');
+
+            let width = 0;
+            const passos = [8, 16, 28, 42, 57, 71, 86, 100];
+            let indice = 0;
+
+            const intervalo = setInterval(function () {
+                if (indice >= passos.length) {
+                    clearInterval(intervalo);
+                    barra.style.width = '100%';
+                    barra.setAttribute('aria-valuenow', '100');
+                    texto.innerText = '100%';
+
+                    setTimeout(function () {
+                        formImgPdf.submit();
+                    }, 500);
+                    return;
+                }
+
+                width = passos[indice];
                 barra.style.width = width + '%';
                 barra.setAttribute('aria-valuenow', width);
                 texto.innerText = width + '%';
-            }
-        }, 400);
-
-        setTimeout(function() {
-            barra.style.width = '100%';
-            texto.innerText = 'Concluído!';
-            
-            setTimeout(function() {
-                document.getElementById('btn-submit').classList.remove('d-none');
-                document.getElementById('area-progresso').classList.add('d-none');
-                barra.style.width = '0%';
-                texto.innerText = '0%';
-                limparArquivos();
-            }, 3000); 
-            
-        }, 4000);
-    });
+                indice++;
+            }, 350);
+        });
+    }
 </script>
 @stop

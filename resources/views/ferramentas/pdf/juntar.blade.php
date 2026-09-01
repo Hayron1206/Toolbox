@@ -84,7 +84,7 @@
 <style>
     .pdf-order-list {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        grid-template-columns: repeat(7, 1fr);
         gap: 12px;
         padding: 0;
         list-style: none;
@@ -131,7 +131,7 @@
 
     .pdf-thumb {
         width: 100%;
-        height: 150px;
+        height: 180px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -151,9 +151,55 @@
 
     .pdf-file-meta {
         display: flex;
-        align-items: center;
-        justify-content: space-between;
+        flex-direction: column;
         gap: 8px;
+        width: 100%;
+    }
+
+    .pdf-name-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow: hidden;
+        position: relative;
+        background: transparent;
+        border-radius: 6px;
+        padding: 2px 4px;
+        min-height: 18px;
+        height: 22px;
+    }
+
+    .pdf-file-name {
+        display: inline-block;
+        white-space: nowrap;
+        min-width: 100%;
+        font-size: 0.8rem;
+        line-height: 1.4;
+        animation: pdf-marquee 20s linear infinite;
+    }
+
+    @keyframes pdf-marquee {
+        0% {
+            transform: translateX(0%);
+        }
+        100% {
+            transform: translateX(-20%);
+        }
+    }
+
+    .pdf-file-label {
+        font-size: 0.7rem;
+        color: #6c757d;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+
+    .pdf-actions {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 6px;
+        width: 100%;
     }
 
     .pdf-delete-btn {
@@ -170,20 +216,8 @@
         background: rgba(220, 53, 69, 0.08);
     }
 
-    .pdf-file-name {
-        font-size: 0.82rem;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
-        max-width: 100%;
-    }
-
-    .pdf-file-label {
-        font-size: 0.7rem;
-        color: #6c757d;
-        font-weight: 600;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+    .pdf-order-list .list-group-item {
+        grid-column: 1 / -1;
     }
 </style>
 @stop
@@ -292,7 +326,13 @@
                     const filesArray = Array.from(fileInput.files);
                     filesArray.splice(index, 1);
                     refreshInputFilesFromList(filesArray);
-                    renderListaFicheiros(filesArray);
+
+                    const itemAtual = listaFicheiros.querySelectorAll('.pdf-file-item')[index];
+                    if (itemAtual) itemAtual.remove();
+
+                    if (filesArray.length === 0) {
+                        renderListaFicheiros([]);
+                    }
                 });
 
                 itemTop.appendChild(checkboxWrap);
@@ -304,10 +344,26 @@
 
                 const meta = document.createElement('div');
                 meta.className = 'pdf-file-meta';
-                meta.innerHTML = `
-                    <span class="pdf-file-name">${file.name}</span>
-                    <span class="pdf-file-label">${(file.size / 1024 / 1024).toFixed(2)} MB</span>
-                `;
+
+                const nameWrap = document.createElement('div');
+                nameWrap.className = 'pdf-name-wrap';
+
+                const nameSpan = document.createElement('span');
+                nameSpan.className = 'pdf-file-name';
+                nameSpan.textContent = file.name;
+                nameWrap.appendChild(nameSpan);
+
+                const sizeSpan = document.createElement('span');
+                sizeSpan.className = 'pdf-file-label';
+                sizeSpan.textContent = (file.size / 1024 / 1024).toFixed(2) + ' MB';
+
+                const actions = document.createElement('div');
+                actions.className = 'pdf-actions';
+                actions.appendChild(deleteBtn.cloneNode(true));
+
+                meta.appendChild(nameWrap);
+                meta.appendChild(sizeSpan);
+                meta.appendChild(actions);
 
                 item.appendChild(itemTop);
                 item.appendChild(thumb);
@@ -377,7 +433,15 @@
                 const remaining = filesArray.filter((_, idx) => !indices.includes(idx));
 
                 refreshInputFilesFromList(remaining);
-                renderListaFicheiros(remaining);
+
+                const items = Array.from(listaFicheiros.querySelectorAll('.pdf-file-item'));
+                indices.slice().reverse().forEach(index => {
+                    if (items[index]) items[index].remove();
+                });
+
+                if (remaining.length === 0) {
+                    renderListaFicheiros([]);
+                }
             });
         }
 

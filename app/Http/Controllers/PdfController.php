@@ -56,9 +56,18 @@ class PdfController extends Controller
         // Adicionamos a validação para o nome do arquivo
         $request->validate([
             'nome_arquivo' => 'nullable|string|max:100',
+            'margem' => 'required|in:pequena,grande,nenhuma',
             'imagens' => 'required|array',
             'imagens.*' => 'required|image|mimes:jpeg,png,jpg,webp|max:5120',
         ]);
+
+        $margens = [
+            'pequena' => 12,
+            'grande' => 25,
+            'nenhuma' => 0,
+        ];
+
+        $margemSelecionada = $margens[$request->input('margem', 'pequena')];
 
         $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
         
@@ -72,7 +81,49 @@ class PdfController extends Controller
 
         foreach ($request->file('imagens') as $imagem) {
             $pdf->AddPage();
-            $pdf->Image($imagem->getPathname(), 10, 10, 190, 277, '', '', '', false, 300, '', false, false, 0, 'CT', false, false);
+
+            $caminhoImagem = $imagem->getPathname();
+            $dimensoes = getimagesize($caminhoImagem);
+
+            $larguraOriginal = $dimensoes[0] ?? 0;
+            $alturaOriginal = $dimensoes[1] ?? 0;
+
+            $larguraDisponivel = $pdf->getPageWidth() - ($margemSelecionada * 2);
+            $alturaDisponivel = $pdf->getPageHeight() - ($margemSelecionada * 2);
+
+            $x = $margemSelecionada;
+            $y = $margemSelecionada;
+            $largura = $larguraOriginal;
+            $altura = $alturaOriginal;
+
+            if ($larguraOriginal > 0 && $alturaOriginal > 0) {
+                $ratio = $larguraOriginal / $alturaOriginal;
+
+                if ($larguraOriginal >= $alturaOriginal) {
+                    $largura = $larguraDisponivel;
+                    $altura = $largura / $ratio;
+
+                    if ($altura > $alturaDisponivel) {
+                        $altura = $alturaDisponivel;
+                        $largura = $altura * $ratio;
+                    }
+
+                    $x = $margemSelecionada + (($larguraDisponivel - $largura) / 2);
+                    $y = $margemSelecionada + (($alturaDisponivel - $altura) / 2);
+                } else {
+                    $maxLargura = $larguraDisponivel * 0.85;
+                    $maxAltura = $alturaDisponivel * 0.85;
+                    $escala = min($maxLargura / $larguraOriginal, $maxAltura / $alturaOriginal);
+
+                    $largura = $larguraOriginal * $escala;
+                    $altura = $alturaOriginal * $escala;
+
+                    $x = $margemSelecionada + (($larguraDisponivel - $largura) / 2);
+                    $y = $margemSelecionada + (($alturaDisponivel - $altura) / 2);
+                }
+            }
+
+            $pdf->Image($caminhoImagem, $x, $y, $largura, $altura, '', '', '', false, 300, '', false, false, 0, 'CT', false, false);
         }
 
         // Pega o nome digitado ou usa 'img_para_pdf' se estiver vazio
