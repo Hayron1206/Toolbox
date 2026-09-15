@@ -3,10 +3,7 @@
 @section('title', 'Limpador de Caracteres')
 
 @section('content_header')
-    <div class="d-flex align-items-center mt-3 ml-3">
-        <h1 class="mb-0"><i class="fas fa-broom mr-2"></i> Limpador de Caracteres Especiais</h1>
-    </div>
-    <p class="text-muted mt-2 ml-3">Limpe caracteres especiais e normalize o texto informado.</p>
+    <x-tool-header icon="fas fa-broom" title="Limpador de Caracteres Especiais" description="Limpe caracteres especiais e normalize o texto informado." />
 @stop
 
 @section('content')

@@ -1,11 +1,11 @@
 import sys
 import os
-import fitz  # PyMuPDF que você já tem instalado!
+import pymupdf
 
 def converter_pdf(caminho_pdf, pasta_saida, formato):
     try:
         # Abre o PDF
-        doc = fitz.open(caminho_pdf)
+        doc = pymupdf.open(caminho_pdf)
         
         # Percorre cada página e transforma em imagem
         for i in range(len(doc)):

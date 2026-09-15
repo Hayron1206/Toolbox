@@ -1,0 +1,38 @@
+.preview-container {
+    min-height: 520px;
+    height: 520px;
+    max-height: calc(100vh - 260px);
+    width: 100%;
+    background: linear-gradient(135deg, #f8f9fa 0%, #eef2f7 100%);
+    padding: 16px;
+    position: relative;
+    flex: 1 1 auto;
+}
+
+#previewImagem {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    background: #fff;
+    width: auto;
+    height: auto;
+    display: block;
+    transition: width 0.15s ease, height 0.15s ease;
+}
+
+.custom-range { width: 100%; }
+
+.custom-file-label::after {
+    content: "\f093" !important;
+    font-family: "Font Awesome 5 Free" !important;
+    font-weight: 900 !important;
+    background-color: #1f77d0 !important;
+    color: #fff !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 48px !important;
+    min-width: 48px !important;
+}

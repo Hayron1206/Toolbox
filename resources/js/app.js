@@ -1,1 +1,12 @@
 import './bootstrap';
+import './file-queue';
+import '../css/image-pdf.css';
+import './image-pdf';
+import '../css/pdf-merge.css';
+import './pdf-merge';
+import '../css/image-compress.css';
+import './image-compress';
+import '../css/image-resize.css';
+import './image-resize';
+import '../css/pdf-to-images.css';
+import './pdf-to-images';

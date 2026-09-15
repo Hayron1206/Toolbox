@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ArquivoResultadoService;
 use Illuminate\Http\Request;
 use Intervention\Image\ImageManager;
 use Intervention\Image\Drivers\Gd\Driver;
@@ -11,6 +12,10 @@ use Illuminate\Support\Facades\Process; // <-- IMPORTANTE: Adicionámos isto par
 
 class ImagemController extends Controller
 {
+    public function __construct(private readonly ArquivoResultadoService $resultados)
+    {
+    }
+
     // ==========================================
     // 1. REDIMENSIONAR
     // ==========================================
@@ -38,7 +43,12 @@ class ImagemController extends Controller
         $caminhoTemp = storage_path('app/temp_' . $novoNome);
         $imagem->save($caminhoTemp);
 
-        return response()->download($caminhoTemp)->deleteFileAfterSend(true);
+        return $this->responderResultado($request, $this->resultados->criar(
+            $caminhoTemp,
+            $novoNome,
+            mime_content_type($caminhoTemp) ?: 'application/octet-stream',
+            (int) auth()->id()
+        ));
     }
 
     // ==========================================
@@ -66,7 +76,12 @@ class ImagemController extends Controller
         $caminhoTemp = storage_path('app/temp_' . time() . '_' . $novoNome);
         $imagem->save($caminhoTemp, quality: $request->qualidade);
 
-        return response()->download($caminhoTemp)->deleteFileAfterSend(true);
+        return $this->responderResultado($request, $this->resultados->criar(
+            $caminhoTemp,
+            $novoNome,
+            mime_content_type($caminhoTemp) ?: 'application/octet-stream',
+            (int) auth()->id()
+        ));
     }
 
     // ==========================================
@@ -79,6 +94,12 @@ class ImagemController extends Controller
 
     public function processarPdfParaImagens(Request $request)
     {
+        if (!class_exists(ZipArchive::class)) {
+            return response()->json([
+                'message' => 'A extensão Zip do PHP está desabilitada. Habilite extension=zip no php.ini e reinicie o Laragon.',
+            ], 500);
+        }
+
         // 1. Agora validamos um ARRAY de PDFs
         $request->validate([
             'pdfs' => 'required|array',
@@ -94,6 +115,15 @@ class ImagemController extends Controller
         File::makeDirectory($pastaTempBase);
         
         $scriptPython = base_path('scripts/conversor_pdf.py');
+        $python = env('PYTHON_BINARY');
+        if (!$python) {
+            $python = PHP_OS_FAMILY === 'Windows'
+                ? base_path('.venv/Scripts/python.exe')
+                : base_path('.venv/bin/python');
+        }
+        if (!is_file($python)) {
+            $python = 'python';
+        }
         
         try {
             $todasImagens = [];
@@ -109,7 +139,7 @@ class ImagemController extends Controller
 
                 // Manda o Python trabalhar neste PDF
                 $resultado = Process::run([
-                    'python', 
+                    $python,
                     $scriptPython,
                     $caminhoPdf,
                     $pastaTempPdf,
@@ -117,7 +147,8 @@ class ImagemController extends Controller
                 ]);
 
                 if (!$resultado->successful() || str_contains($resultado->output(), 'ERRO')) {
-                    throw new \Exception("Erro no Python ao processar o ficheiro '{$nomeOriginal}'.");
+                    $detalhes = trim($resultado->errorOutput() ?: $resultado->output());
+                    throw new \Exception("Erro no Python ao processar o ficheiro '{$nomeOriginal}'. {$detalhes}");
                 }
 
                 // Vai ler as imagens que o Python cuspiu nesta subpasta
@@ -155,7 +186,12 @@ class ImagemController extends Controller
                 File::move($imagem['caminho_real'], $caminhoFinal);
                 File::deleteDirectory($pastaTempBase); // Limpeza
                 
-                return response()->download($caminhoFinal, $imagem['nome_zip'])->deleteFileAfterSend(true);
+                return $this->responderResultado($request, $this->resultados->criar(
+                    $caminhoFinal,
+                    $imagem['nome_zip'],
+                    mime_content_type($caminhoFinal) ?: 'application/octet-stream',
+                    (int) auth()->id()
+                ));
             } 
             
             // ========================================================
@@ -176,7 +212,12 @@ class ImagemController extends Controller
                 $zip->close();
                 File::deleteDirectory($pastaTempBase); // Limpeza de lixo
 
-                return response()->download($caminhoZip)->deleteFileAfterSend(true);
+                return $this->responderResultado($request, $this->resultados->criar(
+                    $caminhoZip,
+                    $nomeDoZip,
+                    'application/zip',
+                    (int) auth()->id()
+                ));
             }
 
         } catch (\Exception $e) {
@@ -187,5 +228,14 @@ class ImagemController extends Controller
             // Devolve um Erro 500 para o JavaScript (Fetch) apanhar bonitinho
             return response()->json(['message' => 'Erro ao processar: ' . $e->getMessage()], 500);
         }
+    }
+
+    private function responderResultado(Request $request, string $token)
+    {
+        $url = route('ferramentas.resultado_arquivo', $token);
+
+        return $request->expectsJson()
+            ? response()->json(['redirect' => $url])
+            : redirect()->to($url);
     }
 }

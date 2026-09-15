@@ -2,12 +2,18 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ArquivoResultadoService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use iio\libmergepdf\Merger;
 use TCPDF;
 
 class PdfController extends Controller
 {
+    public function __construct(private readonly ArquivoResultadoService $resultados)
+    {
+    }
+
     // Mostra a tela (View)
     public function juntar()
     {
@@ -37,10 +43,15 @@ class PdfController extends Controller
             $pdfFinal = $merger->merge();
             $nomeFicheiro = 'pdf_unido_' . date('Ymd_His') . '.pdf';
 
-            // Retorna como Download para o utilizador
-            return response()->streamDownload(function () use ($pdfFinal) {
-                echo $pdfFinal;
-            }, $nomeFicheiro, ['Content-Type' => 'application/pdf']);
+            $caminhoTemp = storage_path('app/temp_' . Str::random(24) . '.pdf');
+            file_put_contents($caminhoTemp, $pdfFinal);
+
+            return $this->responderResultado($request, $this->resultados->criar(
+                $caminhoTemp,
+                $nomeFicheiro,
+                'application/pdf',
+                (int) auth()->id()
+            ));
 
         } catch (\Exception $e) {
             return back()->with('error', 'Ocorreu um erro ao juntar os PDFs: ' . $e->getMessage());
@@ -53,10 +64,14 @@ class PdfController extends Controller
 
     // Processa o envio e gera o PDF
     public function processarImagensParaPdf(Request $request){
-        // Adicionamos a validação para o nome do arquivo
         $request->validate([
             'nome_arquivo' => 'nullable|string|max:100',
             'margem' => 'required|in:pequena,grande,nenhuma',
+            'orientacao' => 'required|in:P,L',
+            'tamanho_pagina' => 'required|in:A3,A4,A5,LETTER,LEGAL,personalizada',
+            'largura_pagina' => 'nullable|integer|min:100|max:2000',
+            'altura_pagina' => 'nullable|integer|min:100|max:2000',
+            'qualidade' => 'required|in:alta,media,baixa',
             'imagens' => 'required|array',
             'imagens.*' => 'required|image|mimes:jpeg,png,jpg,webp|max:5120',
         ]);
@@ -68,13 +83,37 @@ class PdfController extends Controller
         ];
 
         $margemSelecionada = $margens[$request->input('margem', 'pequena')];
+        $orientacao = $request->input('orientacao', 'P');
+        $tamanhoPagina = $request->input('tamanho_pagina', 'A4');
+        $qualidade = $request->input('qualidade', 'media');
 
-        $pdf = new TCPDF(PDF_PAGE_ORIENTATION, PDF_UNIT, PDF_PAGE_FORMAT, true, 'UTF-8', false);
-        
+        $qualidadeMap = [
+            'baixa' => 55,
+            'media' => 75,
+            'alta' => 95,
+        ];
+
+        $formatoPagina = match ($tamanhoPagina) {
+            'A3' => 'A3',
+            'A5' => 'A5',
+            'LETTER' => 'LETTER',
+            'LEGAL' => 'LEGAL',
+            default => 'A4',
+        };
+
+        if ($tamanhoPagina === 'personalizada') {
+            $largura = (int) ($request->input('largura_pagina', 210));
+            $altura = (int) ($request->input('altura_pagina', 297));
+            $formatoPagina = [$largura, $altura];
+        }
+
+        $pdf = new TCPDF($orientacao, PDF_UNIT, $formatoPagina, true, 'UTF-8', false);
+        $pdf->setJPEGQuality($qualidadeMap[$qualidade] ?? 75);
+
         $pdf->SetCreator('Toolbox');
         $pdf->SetAuthor(auth()->user()->name ?? 'Usuário');
         $pdf->SetTitle('Imagens para PDF');
-        
+
         $pdf->setPrintHeader(false);
         $pdf->setPrintFooter(false);
         $pdf->SetAutoPageBreak(TRUE, 0);
@@ -126,21 +165,32 @@ class PdfController extends Controller
             $pdf->Image($caminhoImagem, $x, $y, $largura, $altura, '', '', '', false, 300, '', false, false, 0, 'CT', false, false);
         }
 
-        // Pega o nome digitado ou usa 'img_para_pdf' se estiver vazio
         $nomeInput = $request->input('nome_arquivo');
         if (empty($nomeInput)) {
             $nomeInput = 'img_para_pdf';
         }
-        
-        // Limpa o nome (converte espaços em traços, remove acentos) para evitar erros no download
+
         $nomeLimpo = \Illuminate\Support\Str::slug($nomeInput);
         $nomeArquivo = $nomeLimpo . '.pdf';
-        
-        $caminhoTemp = storage_path('app/' . $nomeArquivo);
 
+        $caminhoTemp = storage_path('app/temp_' . Str::random(24) . '.pdf');
         $pdf->Output($caminhoTemp, 'F');
 
-        return response()->download($caminhoTemp)->deleteFileAfterSend(true);
+        return $this->responderResultado($request, $this->resultados->criar(
+            $caminhoTemp,
+            $nomeArquivo,
+            'application/pdf',
+            (int) auth()->id()
+        ));
+    }
+
+    private function responderResultado(Request $request, string $token)
+    {
+        $url = route('ferramentas.resultado_arquivo', $token);
+
+        return $request->expectsJson()
+            ? response()->json(['redirect' => $url])
+            : redirect()->to($url);
     }
 
 }

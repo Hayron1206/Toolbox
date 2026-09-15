@@ -1,0 +1,23 @@
+.area-upload {
+    border: 2px dashed #007bff;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    padding: 40px 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.area-upload:hover,
+.area-upload.dragover {
+    background-color: #e9ecef;
+    border-color: #0056b3;
+}
+
+.area-upload i {
+    font-size: 3rem;
+    color: #007bff;
+    margin-bottom: 15px;
+}
+
+.opcoes-formato .btn { min-width: 100px; }

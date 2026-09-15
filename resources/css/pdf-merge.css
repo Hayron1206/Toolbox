@@ -1,0 +1,145 @@
+.pdf-order-list {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.pdf-file-item {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    cursor: grab;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.pdf-file-item:hover {
+    border-color: #dc3545;
+    box-shadow: 0 6px 12px rgba(220, 53, 69, 0.12);
+}
+
+.pdf-file-item.dragging {
+    opacity: 0.5;
+    transform: scale(0.98);
+}
+
+.pdf-item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.pdf-item-check {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 18px;
+}
+
+.pdf-thumb {
+    width: 100%;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f8f9fa 0%, #eef2f7 100%);
+    border: 1px solid #e9ecef;
+    overflow: hidden;
+}
+
+.pdf-thumb canvas,
+.pdf-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.pdf-file-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+}
+
+.pdf-name-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+    position: relative;
+    background: transparent;
+    border-radius: 6px;
+    padding: 2px 4px;
+    min-height: 18px;
+    height: 22px;
+}
+
+.pdf-file-name {
+    display: inline-block;
+    white-space: nowrap;
+    min-width: 100%;
+    font-size: 0.8rem;
+    line-height: 1.4;
+    animation: pdf-marquee 20s linear infinite;
+}
+
+@keyframes pdf-marquee {
+    0% { transform: translateX(0%); }
+    100% { transform: translateX(-20%); }
+}
+
+.pdf-file-label {
+    font-size: 0.7rem;
+    color: #6c757d;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.pdf-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    width: 100%;
+}
+
+.pdf-delete-btn {
+    border: none;
+    background: transparent;
+    color: #dc3545;
+    font-size: 1rem;
+    line-height: 1;
+    padding: 4px 6px;
+    border-radius: 6px;
+}
+
+.pdf-delete-btn:hover {
+    background: rgba(220, 53, 69, 0.08);
+}
+
+.pdf-order-list .list-group-item {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 1200px) {
+    .pdf-order-list { grid-template-columns: repeat(4, 1fr); }
+}
+
+@media (max-width: 768px) {
+    .pdf-order-list { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+    .pdf-order-list { grid-template-columns: 1fr; }
+}
