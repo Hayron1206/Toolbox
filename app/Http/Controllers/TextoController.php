@@ -12,6 +12,9 @@ class TextoController extends Controller{
     public function duplicatas() { return view('ferramentas.texto.duplicatas'); }
     public function separador() { return view('ferramentas.texto.separador'); }
 
+    // Exibe o formatador de texto
+    public function formatador() { return view('ferramentas.texto.formatador'); }
+
     // Métodos para processar os dados (Backend)
     public function processarLimpador(Request $request){
         $textoSujo = $request->input('texto_input');
@@ -152,6 +155,38 @@ class TextoController extends Controller{
             'textoOriginal' => $texto,
             'textoLimpo' => $textoLimpo,
             'totalRemovidas' => $totalRemovidas
+        ]);
+    }
+
+    // Processa o formatador de texto (maiúsculas / minúsculas / título)
+    public function processarFormatador(Request $request){
+        $request->validate([
+            'texto_input' => 'required|string',
+            'acao' => 'required|string|in:maiuscula,minuscula,titulo'
+        ]);
+
+        $texto = $request->input('texto_input');
+        $acao = $request->input('acao');
+
+        switch ($acao) {
+            case 'maiuscula':
+                $resultado = mb_strtoupper($texto, 'UTF-8');
+                break;
+            case 'minuscula':
+                $resultado = mb_strtolower($texto, 'UTF-8');
+                break;
+            case 'titulo':
+                // mb_convert_case with MB_CASE_TITLE não funciona bem com todas as línguas; aplicar uma aproximação
+                $resultado = mb_convert_case(mb_strtolower($texto, 'UTF-8'), MB_CASE_TITLE, 'UTF-8');
+                break;
+            default:
+                $resultado = $texto;
+        }
+
+        return view('ferramentas.texto.formatador', [
+            'textoOriginal' => $texto,
+            'textoFormatado' => $resultado,
+            'acao' => $acao
         ]);
     }
 }

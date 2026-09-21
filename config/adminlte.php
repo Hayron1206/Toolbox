@@ -219,6 +219,11 @@ return [
                     'route' => 'ferramentas.texto.separador',
                     'icon'  => 'far fa-fw fa-circle',
                 ],
+                [
+                    'text'  => 'Formatador de Texto',
+                    'route' => 'ferramentas.texto.formatador',
+                    'icon'  => 'far fa-fw fa-circle',
+                ],
             ],
         ],
 

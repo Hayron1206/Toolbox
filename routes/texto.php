@@ -14,3 +14,7 @@ Route::post('/texto/comparador', [TextoController::class, 'processarComparador']
 
 Route::get('/texto/separador', [TextoController::class, 'separador'])->name('texto.separador');
 Route::post('/texto/separador', [TextoController::class, 'processarSeparador'])->name('texto.separador.post');
+
+// Formatador de Texto (MAIÚSCULAS / minúsculas / Título)
+Route::get('/texto/formatador', [TextoController::class, 'formatador'])->name('texto.formatador');
+Route::post('/texto/formatador', [TextoController::class, 'processarFormatador'])->name('texto.formatador.post');
