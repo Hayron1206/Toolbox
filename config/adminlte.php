@@ -190,6 +190,13 @@ return [
             'topnav_right' => true,
         ],
         
+        
+        // Widgets de Funcionalidade (Descomente para testar)
+        [
+            'type'         => 'darkmode-widget',
+            'topnav_right' => true,
+        ],
+        
 
         // --- INÍCIO DO SEU MENU CUSTOMIZADO ---
         ['header' => 'CAIXA DE FERRAMENTAS'],
