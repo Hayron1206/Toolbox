@@ -17,6 +17,11 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public function adminlte_image(): string
+    {
+        return asset('images/user-default.svg');
+    }
+
     /**
      * Get the attributes that should be cast.
      *

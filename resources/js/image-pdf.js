@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', function () {
     const inverterArquivos = document.getElementById('inverter-arquivos');
     const areaUpload = document.querySelector('.custom-file-upload');
     const mensagemArquivos = document.getElementById('mensagem-arquivos');
-    const rotacoesPorIndice = new Map();
+    const rotacoesPorArquivo = new Map();
     let indiceArrastado = null;
 
     if (!inputImagem || !formImgPdf) return;
@@ -100,7 +100,6 @@ document.addEventListener('DOMContentLoaded', function () {
     function reorganizarFila(transformador) {
         const arquivos = transformador(Array.from(inputImagem.files || []));
         refreshInputFilesFromList(arquivos);
-        rotacoesPorIndice.clear();
         mostrarArquivos();
     }
 
@@ -144,6 +143,8 @@ document.addEventListener('DOMContentLoaded', function () {
         URL.revokeObjectURL(url);
         const canvas = document.createElement('canvas');
         const context = canvas.getContext('2d');
+        if (!context) throw new Error('Não foi possível preparar a imagem para rotação.');
+
         const isVertical = Math.abs(graus) % 180 !== 0;
         canvas.width = isVertical ? image.height : image.width;
         canvas.height = isVertical ? image.width : image.height;
@@ -153,26 +154,31 @@ document.addEventListener('DOMContentLoaded', function () {
         context.drawImage(image, -image.width / 2, -image.height / 2);
 
         const formato = file.type || 'image/png';
-        const blob = await new Promise(resolve => canvas.toBlob(resolve, formato, 0.95));
+        const blob = await new Promise((resolve, reject) => {
+            canvas.toBlob(resultado => {
+                if (resultado) {
+                    resolve(resultado);
+                } else {
+                    reject(new Error('Não foi possível gerar a imagem rotacionada.'));
+                }
+            }, formato, 0.95);
+        });
         return new File([blob], file.name, { type: formato, lastModified: Date.now() });
     }
 
     async function rotacionarImagem(index, sentido = 1) {
         const arquivos = Array.from(inputImagem.files);
-        const grauAtual = rotacoesPorIndice.get(index) || 0;
-        const novoGrau = (grauAtual + (sentido * 90) + 360) % 360;
-        rotacoesPorIndice.set(index, novoGrau);
+        const arquivo = arquivos[index];
+        if (!arquivo) return;
 
-        if (!arquivos[index]) return;
-        arquivos[index] = await criarArquivoRotacionado(arquivos[index], novoGrau);
-        refreshInputFilesFromList(arquivos);
+        const chaveArquivo = ToolboxFileQueue.fileKey(arquivo);
+        const grauAtual = rotacoesPorArquivo.get(chaveArquivo) || 0;
+        const novoGrau = (grauAtual + (sentido * 90) + 360) % 360;
+        rotacoesPorArquivo.set(chaveArquivo, novoGrau);
 
         const itemAtual = listaArquivos.querySelectorAll('.image-file-item')[index];
         const imgAtual = itemAtual?.querySelector('img');
-        if (imgAtual) {
-            imgAtual.style.transform = `rotate(${novoGrau}deg)`;
-            imgAtual.src = URL.createObjectURL(arquivos[index]);
-        }
+        if (imgAtual) imgAtual.style.transform = `rotate(${novoGrau}deg)`;
     }
 
     function reordenarArquivos(origem, destino) {
@@ -220,7 +226,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const img = document.createElement('img');
             img.src = URL.createObjectURL(file);
             img.alt = file.name;
-            img.style.transform = `rotate(${rotacoesPorIndice.get(index) || 0}deg)`;
+            img.style.transform = `rotate(${rotacoesPorArquivo.get(ToolboxFileQueue.fileKey(file)) || 0}deg)`;
             img.style.objectFit = 'contain';
             img.style.background = '#f8f9fa';
             thumb.appendChild(img);
@@ -246,7 +252,13 @@ document.addEventListener('DOMContentLoaded', function () {
             btRotacionar.title = 'Girar imagem';
             btRotacionar.setAttribute('aria-label', 'Girar imagem');
             btRotacionar.innerHTML = '<i class="fas fa-redo-alt"></i>';
-            btRotacionar.addEventListener('click', () => rotacionarImagem(index, 1));
+            btRotacionar.addEventListener('click', async () => {
+                try {
+                    await rotacionarImagem(index, 1);
+                } catch (error) {
+                    mostrarMensagemArquivos(error.message || 'Não foi possível girar a imagem.', 'danger');
+                }
+            });
 
             const deleteBtn = document.createElement('button');
             deleteBtn.type = 'button';
@@ -255,8 +267,8 @@ document.addEventListener('DOMContentLoaded', function () {
             deleteBtn.setAttribute('aria-label', 'Remover imagem');
             deleteBtn.innerHTML = '<i class="fa fa-trash"></i>';
             deleteBtn.addEventListener('click', function () {
+                rotacoesPorArquivo.delete(ToolboxFileQueue.fileKey(file));
                 ToolboxFileQueue.removeFileAt(inputImagem, index);
-                rotacoesPorIndice.delete(index);
                 mostrarArquivos();
             });
 
@@ -271,7 +283,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     window.limparArquivos = function () {
         formImgPdf.reset();
-        rotacoesPorIndice.clear();
+        rotacoesPorArquivo.clear();
         restaurarEstadoDoFormulario();
         atualizarOrdemHidden();
         mostrarArquivos();
@@ -286,6 +298,19 @@ document.addEventListener('DOMContentLoaded', function () {
     inverterArquivos.addEventListener('click', () => {
         reorganizarFila(arquivos => arquivos.reverse());
     });
+
+    async function criarDadosDoFormulario() {
+        const dados = new FormData(formImgPdf);
+        dados.delete(inputImagem.name);
+
+        for (const arquivo of Array.from(inputImagem.files || [])) {
+            const graus = rotacoesPorArquivo.get(ToolboxFileQueue.fileKey(arquivo)) || 0;
+            const arquivoFinal = await criarArquivoRotacionado(arquivo, graus);
+            dados.append(inputImagem.name, arquivoFinal, arquivo.name);
+        }
+
+        return dados;
+    }
 
     formImgPdf.addEventListener('submit', function (event) {
         if (!inputImagem.files.length) return;
@@ -312,7 +337,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     try {
                         const resposta = await fetch(formImgPdf.action, {
                             method: 'POST',
-                            body: new FormData(formImgPdf),
+                            body: await criarDadosDoFormulario(),
                             headers: { 'X-Requested-With': 'XMLHttpRequest', 'Accept': 'application/json' }
                         });
                         if (!resposta.ok) throw new Error('O servidor não conseguiu gerar o PDF.');
