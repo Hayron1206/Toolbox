@@ -5,8 +5,23 @@ document.addEventListener('DOMContentLoaded', function () {
     const info = document.getElementById('tamanho-info');
     const qualidade = document.getElementById('qualidade');
     const valorQualidade = document.getElementById('valor-qualidade');
+    const modoLote = document.getElementById('modo-lote');
+    const textoBotao = document.getElementById('texto-botao-comprimir');
+    const rotuloImagem = document.getElementById('rotulo-imagem');
 
     if (!form || !inputReal) return;
+
+    function atualizarModo() {
+        inputReal.multiple = modoLote.checked;
+        inputReal.name = modoLote.checked ? 'imagens[]' : 'imagem';
+        inputReal.accept = modoLote.checked ? '.jpg,.jpeg,.png,.webp' : '.jpg,.jpeg,.png,.webp';
+        rotuloImagem.innerText = modoLote.checked ? 'Escolha as imagens a comprimir' : 'Escolha a imagem a comprimir';
+        textoBotao.innerText = modoLote.checked ? 'Comprimir lote e Baixar ZIP' : 'Comprimir e Baixar';
+        inputFalso.placeholder = modoLote.checked
+            ? 'Clique para selecionar várias imagens...'
+            : 'Clique para selecionar uma imagem do PC...';
+        mostrarArquivo();
+    }
 
     function mostrarArquivo() {
         if (!inputReal.files || inputReal.files.length === 0) {
@@ -16,18 +31,27 @@ document.addEventListener('DOMContentLoaded', function () {
             return;
         }
 
-        const arquivo = inputReal.files[0];
-        inputFalso.value = arquivo.name;
+        const arquivos = Array.from(inputReal.files);
+        const arquivo = arquivos[0];
+        const tamanhoTotal = arquivos.reduce((total, item) => total + item.size, 0);
+        inputFalso.value = modoLote.checked && arquivos.length > 1
+            ? `${arquivos.length} imagens selecionadas`
+            : arquivo.name;
         inputFalso.style.color = '#495057';
-        info.innerHTML = `<i class="fas fa-info-circle"></i> Tamanho original: ${(arquivo.size / (1024 * 1024)).toFixed(2)} MB`;
+        info.innerHTML = `<i class="fas fa-info-circle"></i> ${modoLote.checked ? 'Tamanho total' : 'Tamanho original'}: ${(tamanhoTotal / (1024 * 1024)).toFixed(2)} MB`;
     }
 
     window.limparArquivos = function () {
         form.reset();
+        atualizarModo();
         mostrarArquivo();
         valorQualidade.innerText = '60';
     };
 
+    modoLote.addEventListener('change', function () {
+        inputReal.value = '';
+        atualizarModo();
+    });
     inputReal.addEventListener('change', mostrarArquivo);
     qualidade.addEventListener('input', function () {
         valorQualidade.innerText = this.value;
@@ -69,4 +93,6 @@ document.addEventListener('DOMContentLoaded', function () {
             }, 300);
         }, 3000);
     });
+
+    atualizarModo();
 });

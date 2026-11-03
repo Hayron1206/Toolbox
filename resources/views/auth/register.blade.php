@@ -17,6 +17,7 @@
     <div class="card card-outline card-primary" style="border-top-color: #0067c0;">
         <div class="card-body register-card-body rounded">
             <p class="login-box-msg">Cadastrar um novo usuário</p>
+            <x-validation-errors />
 
             <form action="{{ route('register') }}" method="post">
                 @csrf

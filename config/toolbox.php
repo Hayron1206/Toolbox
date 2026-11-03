@@ -1,0 +1,72 @@
+<?php
+
+return [
+    'tools' => [
+        'ferramentas.imagem.redimensionar' => [
+            'name' => 'Redimensionar Imagens',
+            'description' => 'Altere as dimensões de uma imagem.',
+            'icon' => 'fas fa-expand-arrows-alt',
+            'route' => 'ferramentas.imagem.redimensionar',
+        ],
+        'ferramentas.imagem.comprimir' => [
+            'name' => 'Comprimir Imagens',
+            'description' => 'Comprima uma ou várias imagens e ajuste a qualidade.',
+            'icon' => 'fas fa-compress-arrows-alt',
+            'route' => 'ferramentas.imagem.comprimir',
+        ],
+        'ferramentas.imagem.pdf_para_imagens' => [
+            'name' => 'PDF para Imagens',
+            'description' => 'Extraia as páginas de um ou vários PDFs como imagens.',
+            'icon' => 'fas fa-file-export',
+            'route' => 'ferramentas.imagem.pdf_para_imagens',
+        ],
+        'ferramentas.pdf.juntar' => [
+            'name' => 'Juntar PDFs',
+            'description' => 'Una vários arquivos PDF em um único documento.',
+            'icon' => 'fas fa-layer-group',
+            'route' => 'ferramentas.pdf.juntar',
+        ],
+        'ferramentas.pdf.imagens_para_pdf' => [
+            'name' => 'Imagens para PDF',
+            'description' => 'Crie um PDF a partir de várias imagens.',
+            'icon' => 'fas fa-file-image',
+            'route' => 'ferramentas.pdf.imagens_para_pdf',
+        ],
+        'ferramentas.texto.comparador' => [
+            'name' => 'Comparar Listas',
+            'description' => 'Encontre interseções e diferenças entre duas listas.',
+            'icon' => 'fas fa-not-equal',
+            'route' => 'ferramentas.texto.comparador',
+        ],
+        'ferramentas.texto.limpador' => [
+            'name' => 'Limpador de Texto',
+            'description' => 'Remova caracteres e mantenha apenas o conteúdo necessário.',
+            'icon' => 'fas fa-broom',
+            'route' => 'ferramentas.texto.limpador',
+        ],
+        'ferramentas.texto.duplicatas' => [
+            'name' => 'Detector de Duplicatas',
+            'description' => 'Separe valores repetidos e únicos em uma lista.',
+            'icon' => 'fas fa-copy',
+            'route' => 'ferramentas.texto.duplicatas',
+        ],
+        'ferramentas.texto.separador' => [
+            'name' => 'Separador de Listas',
+            'description' => 'Divida listas em grupos menores.',
+            'icon' => 'fas fa-list-ol',
+            'route' => 'ferramentas.texto.separador',
+        ],
+        'ferramentas.texto.formatador' => [
+            'name' => 'Formatador de Texto',
+            'description' => 'Altere o texto para maiúsculas, minúsculas ou título.',
+            'icon' => 'fas fa-font',
+            'route' => 'ferramentas.texto.formatador',
+        ],
+        'ferramentas.utilitarios.compactar_zip' => [
+            'name' => 'Compactar em ZIP',
+            'description' => 'Reúna vários arquivos em um único arquivo ZIP.',
+            'icon' => 'fas fa-file-archive',
+            'route' => 'ferramentas.utilitarios.compactar_zip',
+        ],
+    ],
+];

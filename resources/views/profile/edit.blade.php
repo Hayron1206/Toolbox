@@ -7,6 +7,10 @@
 @stop
 
 @section('content')
+    @if (session('status'))
+        <x-system-notification type="success" title="Perfil atualizado" :message="session('status')" />
+    @endif
+
     <div class="row">
         <div class="col-lg-8">
             <div class="card card-primary card-outline">
@@ -19,10 +23,6 @@
                     @method('PATCH')
 
                     <div class="card-body">
-                        @if (session('status'))
-                            <div class="alert alert-success" role="alert">{{ session('status') }}</div>
-                        @endif
-
                         <x-validation-errors />
 
                         <div class="form-group">

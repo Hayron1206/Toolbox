@@ -9,6 +9,9 @@
 @section('content')
 <div class="row">
     <div class="col-md-12">
+        @if (session('error'))
+            <x-system-notification type="error" title="Não foi possível limpar o texto" :message="session('error')" />
+        @endif
         <div class="card card-primary card-outline shadow-sm">
             <div class="card-header">
                 <h3 class="card-title">Limpe e normalize o seu texto</h3>

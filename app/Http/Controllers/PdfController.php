@@ -50,7 +50,12 @@ class PdfController extends Controller
                 $caminhoTemp,
                 $nomeFicheiro,
                 'application/pdf',
-                (int) auth()->id()
+                (int) auth()->id(),
+                'ferramentas.pdf.juntar',
+                [
+                    'input_files' => array_map(fn ($pdf) => $pdf->getClientOriginalName(), $request->file('pdfs')),
+                    'options' => [],
+                ]
             ));
 
         } catch (\Exception $e) {
@@ -180,7 +185,16 @@ class PdfController extends Controller
             $caminhoTemp,
             $nomeArquivo,
             'application/pdf',
-            (int) auth()->id()
+            (int) auth()->id(),
+            'ferramentas.pdf.imagens_para_pdf',
+            [
+                'input_files' => array_map(fn ($imagem) => $imagem->getClientOriginalName(), $request->file('imagens')),
+                'options' => [
+                    'quality' => $qualidade,
+                    'orientation' => $orientacao,
+                    'page_size' => $tamanhoPagina,
+                ],
+            ]
         ));
     }
 

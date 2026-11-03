@@ -16,6 +16,7 @@
     <div class="card card-outline card-primary" style="border-top-color: #0067c0;">
         <div class="card-body login-card-body rounded">
             <p class="login-box-msg">Faça login para iniciar</p>
+            <x-validation-errors />
 
             <form action="{{ route('login') }}" method="post">
                 @csrf

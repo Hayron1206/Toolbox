@@ -12,7 +12,6 @@
             <x-tool-card>
                 <form id="formPdf" action="{{ route('ferramentas.imagem.pdf_para_imagens.post') }}" method="POST" enctype="multipart/form-data">
                     @csrf
-                    <div id="mensagemErro" class="alert alert-danger" style="display: none;"></div>
                     <x-pdf-to-images-upload />
                     <x-pdf-output-format />
 

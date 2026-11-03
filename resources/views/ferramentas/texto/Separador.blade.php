@@ -11,9 +11,7 @@
     <div class="col-md-12">
         
         @if (session('error'))
-            <x-adminlte-alert theme="danger" title="Atenção!">
-                {{ session('error') }}
-            </x-adminlte-alert>
+            <x-system-notification type="error" title="Não foi possível separar a lista" :message="session('error')" />
         @endif
 
         <div class="card card-primary card-outline shadow-sm">

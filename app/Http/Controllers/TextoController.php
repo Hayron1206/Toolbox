@@ -2,9 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\ArquivoResultadoService;
 use Illuminate\Http\Request;
 
 class TextoController extends Controller{
+
+    public function __construct(private readonly ArquivoResultadoService $historico)
+    {
+    }
     
     // Exibe as views
     public function comparador() { return view('ferramentas.texto.comparador'); }
@@ -32,6 +37,14 @@ class TextoController extends Controller{
             // regex r"[^a-zA-Z0-9 \nÀ-ÿ]" do Python
             $textoLimpo = preg_replace('/[^a-zA-Z0-9 \nÀ-ÿ]/u', '', $textoSujo);
         }
+
+        $this->registrarOperacao(
+            'ferramentas.texto.limpador',
+            ['Texto de entrada (' . mb_strlen($textoSujo, 'UTF-8') . ' caracteres)'],
+            ['apenas_numeros' => $soNumeros],
+            'Texto limpo',
+            trim($textoLimpo)
+        );
 
         // Retorna a view com o texto já limpo
         return view('ferramentas.texto.limpador', [
@@ -76,6 +89,14 @@ class TextoController extends Controller{
             $resultadoFinal .= "\n\n";
         }
 
+        $this->registrarOperacao(
+            'ferramentas.texto.separador',
+            ['Lista (' . count($itens) . ' itens)'],
+            ['tamanho_grupo' => $tamanho],
+            'Lista separada',
+            trim($resultadoFinal)
+        );
+
         return view('ferramentas.texto.separador', [
             'textoOriginal' => $texto,
             'textoLimpo' => trim($resultadoFinal),
@@ -86,28 +107,39 @@ class TextoController extends Controller{
     // Processa a Comparação de Listas
     public function processarComparador(Request $request){
         $request->validate([
-            'lista1' => 'required|string',
-            'lista2' => 'required|string',
+            'lista_a' => 'required|string',
+            'lista_b' => 'required|string',
         ]);
 
-        $lista1 = explode("\n", trim($request->input('lista1')));
-        $lista2 = explode("\n", trim($request->input('lista2')));
+        $listaA = explode("\n", trim($request->input('lista_a')));
+        $listaB = explode("\n", trim($request->input('lista_b')));
 
-        // Remove espaços em branco e linhas vazias
-        $lista1 = array_filter(array_map('trim', $lista1));
-        $lista2 = array_filter(array_map('trim', $lista2));
+        $listaA = array_values(array_filter(array_map('trim', $listaA), fn ($item) => $item !== ''));
+        $listaB = array_values(array_filter(array_map('trim', $listaB), fn ($item) => $item !== ''));
+        $ignorarCaixa = $request->boolean('ignorar_caixa');
+        $normalizar = fn (string $item) => $ignorarCaixa ? mb_strtolower($item, 'UTF-8') : $item;
+        $chavesB = array_map($normalizar, $listaB);
 
-        // Encontra os itens em comum
-        $itensEmComum = array_intersect($lista1, $lista2);
+        $apenasA = array_values(array_filter($listaA, fn ($item) => !in_array($normalizar($item), $chavesB, true)));
+        $apenasB = array_values(array_filter($listaB, fn ($item) => !in_array($normalizar($item), array_map($normalizar, $listaA), true)));
+        $emAmbas = array_values(array_filter($listaA, fn ($item) => in_array($normalizar($item), $chavesB, true)));
+        $resultado = implode("\n", [...$apenasA, ...$apenasB, ...$emAmbas]);
 
-        // Encontra os itens que estão em uma lista mas não na outra
-        $itensUnicosLista1 = array_diff($lista1, $lista2);
-        $itensUnicosLista2 = array_diff($lista2, $lista1);
+        $this->registrarOperacao(
+            'ferramentas.texto.comparador',
+            ['Lista A (' . count($listaA) . ' itens)', 'Lista B (' . count($listaB) . ' itens)'],
+            ['ignorar_caixa' => $ignorarCaixa],
+            'Comparação de listas',
+            $resultado
+        );
 
         return view('ferramentas.texto.comparador', [
-            'itensEmComum' => $itensEmComum,
-            'itensUnicosLista1' => $itensUnicosLista1,
-            'itensUnicosLista2' => $itensUnicosLista2
+            'lista_a' => $request->input('lista_a'),
+            'lista_b' => $request->input('lista_b'),
+            'apenasA' => implode("\n", $apenasA),
+            'apenasB' => implode("\n", $apenasB),
+            'emAmbas' => implode("\n", $emAmbas),
+            'contagem' => ['a' => count($apenasA), 'b' => count($apenasB), 'ambas' => count($emAmbas)],
         ]);
     }
 
@@ -151,6 +183,14 @@ class TextoController extends Controller{
 
         $textoLimpo = implode("\n", $resultado);
 
+        $this->registrarOperacao(
+            'ferramentas.texto.duplicatas',
+            ['Lista (' . count($itens) . ' itens)'],
+            ['ignorar_caixa' => $ignorarCaixa, 'remover_em_branco' => $removerEmBranco],
+            'Lista sem duplicatas',
+            $textoLimpo
+        );
+
         return view('ferramentas.texto.duplicatas', [
             'textoOriginal' => $texto,
             'textoLimpo' => $textoLimpo,
@@ -183,10 +223,31 @@ class TextoController extends Controller{
                 $resultado = $texto;
         }
 
+        $this->registrarOperacao(
+            'ferramentas.texto.formatador',
+            ['Texto de entrada (' . mb_strlen($texto, 'UTF-8') . ' caracteres)'],
+            ['acao' => $acao],
+            'Texto formatado',
+            $resultado
+        );
+
         return view('ferramentas.texto.formatador', [
             'textoOriginal' => $texto,
             'textoFormatado' => $resultado,
             'acao' => $acao
+        ]);
+    }
+
+    private function registrarOperacao(string $toolKey, array $inputFiles, array $options, string $outputName, string $output): void
+    {
+        $this->historico->registrarHistorico((int) auth()->id(), [
+            'tool_key' => $toolKey,
+            'input_files' => $inputFiles,
+            'options' => $options,
+            'output_name' => $outputName,
+            'output_mime_type' => 'text/plain; charset=UTF-8',
+            'output_size' => strlen($output),
+            'status' => 'completed',
         ]);
     }
 }

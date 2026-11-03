@@ -37,6 +37,23 @@
         text-decoration: none !important;
         color: inherit;
     }
+
+    .tool-card-container {
+        position: relative;
+    }
+
+    .tool-favorite-form {
+        position: absolute;
+        top: 10px;
+        right: 22px;
+        z-index: 5;
+    }
+
+    .tool-favorite-button {
+        width: 34px;
+        height: 34px;
+        padding: 0;
+    }
     
     .card-disabled {
         opacity: 0.55;
@@ -52,6 +69,9 @@
 </style>
 
 <div class="row">
+    @if (session('status'))
+        <x-system-notification type="success" title="Favoritos" :message="session('status')" />
+    @endif
 
     {{-- ==========================================
          GRUPO 1: ARQUIVOS & IMAGENS
@@ -63,20 +83,21 @@
         <hr class="mt-0">
     </div>
 
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container">
         <a href="{{ route('ferramentas.imagem.pdf_para_imagens') }}" class="tool-link">
             <div class="card shadow-sm tool-card h-100">
                 <div class="card-body text-center p-4">
                     <div class="tool-icon-wrapper"><i class="fas fa-file-export fa-3x text-danger"></i></div>
-                    <h5 class="font-weight-bold mt-3 text-dark">Conversor</h5>
-                    <p class="text-muted small mb-0">Extraia páginas de PDF ou converta imagens em lote.</p>
+                    <h5 class="font-weight-bold mt-3 text-dark">PDF para Imagens</h5>
+                    <p class="text-muted small mb-0">Extraia as páginas de PDFs como imagens.</p>
                 </div>
             </div>
         </a>
+        <x-tool-favorite-button tool-key="ferramentas.imagem.pdf_para_imagens" :favorited="in_array('ferramentas.imagem.pdf_para_imagens', $favoritos, true)" />
     </div>
 
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        <a href="#" class="tool-link">
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container">
+        <a href="{{ route('ferramentas.imagem.comprimir') }}" class="tool-link">
             <div class="card shadow-sm tool-card h-100">
                 <div class="card-body text-center p-4">
                     <div class="tool-icon-wrapper"><i class="fas fa-compress text-success fa-3x"></i></div>
@@ -85,30 +106,40 @@
                 </div>
             </div>
         </a>
+        <x-tool-favorite-button tool-key="ferramentas.imagem.comprimir" :favorited="in_array('ferramentas.imagem.comprimir', $favoritos, true)" />
     </div>
 
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        <a href="#" class="tool-link">
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container">
+        <a href="{{ route('ferramentas.imagem.redimensionar') }}" class="tool-link">
             <div class="card shadow-sm tool-card h-100">
                 <div class="card-body text-center p-4">
-                    <div class="tool-icon-wrapper"><i class="fas fa-edit fa-3x text-primary"></i></div>
-                    <h5 class="font-weight-bold mt-3 text-dark">Renomeador Lote</h5>
-                    <p class="text-muted small mb-0">Renomeie e copie vários ficheiros sequencialmente (ex: 001, 002).</p>
+                    <div class="tool-icon-wrapper"><i class="fas fa-expand-arrows-alt fa-3x text-info"></i></div>
+                    <h5 class="font-weight-bold mt-3 text-dark">Redimensionar Imagens</h5>
+                    <p class="text-muted small mb-0">Ajuste a largura e a altura de uma imagem.</p>
                 </div>
             </div>
         </a>
+        <x-tool-favorite-button tool-key="ferramentas.imagem.redimensionar" :favorited="in_array('ferramentas.imagem.redimensionar', $favoritos, true)" />
     </div>
 
     <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        <a href="#" class="tool-link">
-            <div class="card shadow-sm tool-card h-100">
-                <div class="card-body text-center p-4">
-                    <div class="tool-icon-wrapper"><i class="fas fa-sitemap fa-3x text-warning"></i></div>
-                    <h5 class="font-weight-bold mt-3 text-dark">Organizador</h5>
-                    <p class="text-muted small mb-0">Arrume ficheiros automaticamente em pastas por categoria ou extensão.</p>
-                </div>
+        <div class="card tool-card card-disabled h-100">
+            <div class="card-body text-center p-4">
+                <div class="tool-icon-wrapper"><i class="fas fa-edit fa-3x text-primary"></i></div>
+                <h5 class="font-weight-bold mt-3 text-dark">Renomeador em lote</h5>
+                <p class="text-muted small mb-0">Renomeie e copie vários ficheiros sequencialmente (ex: 001, 002).</p>
             </div>
-        </a>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+        <div class="card tool-card card-disabled h-100">
+            <div class="card-body text-center p-4">
+                <div class="tool-icon-wrapper"><i class="fas fa-sitemap fa-3x text-warning"></i></div>
+                <h5 class="font-weight-bold mt-3 text-dark">Organizador</h5>
+                <p class="text-muted small mb-0">Arrume ficheiros automaticamente em pastas por categoria ou extensão.</p>
+            </div>
+        </div>
     </div>
 
 
@@ -122,16 +153,44 @@
         <hr class="mt-0">
     </div>
 
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        <a href="#" class="tool-link">
+
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container">
+        <a href="{{ route('ferramentas.pdf.imagens_para_pdf') }}" class="tool-link">
             <div class="card shadow-sm tool-card h-100">
                 <div class="card-body text-center p-4">
-                    <div class="tool-icon-wrapper"><i class="fas fa-object-ungroup fa-3x text-danger"></i></div>
-                    <h5 class="font-weight-bold mt-3 text-dark">Juntar & Separar</h5>
-                    <p class="text-muted small mb-0">Divida um PDF grande ou funda vários PDFs soltos num único ficheiro.</p>
+                    <div class="tool-icon-wrapper"><i class="fas fa-file-image fa-3x text-danger"></i></div>
+                    <h5 class="font-weight-bold mt-3 text-dark">Imagens para PDF</h5>
+                    <p class="text-muted small mb-0">Reúna várias imagens em um documento PDF.</p>
                 </div>
             </div>
         </a>
+        <x-tool-favorite-button tool-key="ferramentas.pdf.imagens_para_pdf" :favorited="in_array('ferramentas.pdf.imagens_para_pdf', $favoritos, true)" />
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container">
+        <a href="{{ route('ferramentas.pdf.juntar') }}" class="tool-link">
+            <div class="card shadow-sm tool-card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="tool-icon-wrapper"><i class="fas fa-object-ungroup fa-3x text-danger"></i></div>
+                    <h5 class="font-weight-bold mt-3 text-dark">Juntar PDFs</h5>
+                    <p class="text-muted small mb-0">Una vários arquivos PDF em um único documento.</p>
+                </div>
+            </div>
+        </a>
+        <x-tool-favorite-button tool-key="ferramentas.pdf.juntar" :favorited="in_array('ferramentas.pdf.juntar', $favoritos, true)" />
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container">
+        <a href="{{ route('ferramentas.pdf.comprimirpdf') }}" class="tool-link">
+            <div class="card shadow-sm tool-card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="tool-icon-wrapper"><i class="fas fa-compress text-danger fa-3x"></i></div>
+                    <h5 class="font-weight-bold mt-3 text-dark">Comprimir PDFs</h5>
+                    <p class="text-muted small mb-0">Reduza o tamanho em MB dos arquivos PDF sem perder qualidade.</p>
+                </div>
+            </div>
+        </a>
+        <x-tool-favorite-button tool-key="ferramentas.pdf.comprimirpdf" :favorited="in_array('ferramentas.pdf.comprimirpdf', $favoritos, true)" />
     </div>
 
 
@@ -145,8 +204,8 @@
         <hr class="mt-0">
     </div>
 
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        <a href="#" class="tool-link">
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container">
+        <a href="{{ route('ferramentas.texto.comparador') }}" class="tool-link">
             <div class="card shadow-sm tool-card h-100">
                 <div class="card-body text-center p-4">
                     <div class="tool-icon-wrapper"><i class="fas fa-not-equal fa-3x text-primary"></i></div>
@@ -155,10 +214,11 @@
                 </div>
             </div>
         </a>
+        <x-tool-favorite-button tool-key="ferramentas.texto.comparador" :favorited="in_array('ferramentas.texto.comparador', $favoritos, true)" />
     </div>
 
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        <a href="#" class="tool-link">
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container">
+        <a href="{{ route('ferramentas.texto.limpador') }}" class="tool-link">
             <div class="card shadow-sm tool-card h-100">
                 <div class="card-body text-center p-4">
                     <div class="tool-icon-wrapper"><i class="fas fa-broom fa-3x text-success"></i></div>
@@ -167,10 +227,11 @@
                 </div>
             </div>
         </a>
+        <x-tool-favorite-button tool-key="ferramentas.texto.limpador" :favorited="in_array('ferramentas.texto.limpador', $favoritos, true)" />
     </div>
 
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        <a href="#" class="tool-link">
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container">
+        <a href="{{ route('ferramentas.texto.duplicatas') }}" class="tool-link">
             <div class="card shadow-sm tool-card h-100">
                 <div class="card-body text-center p-4">
                     <div class="tool-icon-wrapper"><i class="fas fa-copy fa-3x text-danger"></i></div>
@@ -179,10 +240,11 @@
                 </div>
             </div>
         </a>
+        <x-tool-favorite-button tool-key="ferramentas.texto.duplicatas" :favorited="in_array('ferramentas.texto.duplicatas', $favoritos, true)" />
     </div>
 
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        <a href="#" class="tool-link">
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container">
+        <a href="{{ route('ferramentas.texto.separador') }}" class="tool-link">
             <div class="card shadow-sm tool-card h-100">
                 <div class="card-body text-center p-4">
                     <div class="tool-icon-wrapper"><i class="fas fa-list-ol fa-3x text-warning"></i></div>
@@ -191,6 +253,20 @@
                 </div>
             </div>
         </a>
+        <x-tool-favorite-button tool-key="ferramentas.texto.separador" :favorited="in_array('ferramentas.texto.separador', $favoritos, true)" />
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container">
+        <a href="{{ route('ferramentas.texto.formatador') }}" class="tool-link">
+            <div class="card shadow-sm tool-card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="tool-icon-wrapper"><i class="fas fa-font fa-3x text-info"></i></div>
+                    <h5 class="font-weight-bold mt-3 text-dark">Formatador de Texto</h5>
+                    <p class="text-muted small mb-0">Formate textos em maiúsculas, minúsculas ou título.</p>
+                </div>
+            </div>
+        </a>
+        <x-tool-favorite-button tool-key="ferramentas.texto.formatador" :favorited="in_array('ferramentas.texto.formatador', $favoritos, true)" />
     </div>
 
 
@@ -204,7 +280,7 @@
         <hr class="mt-0">
     </div>
 
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container">
         <div class="card tool-card card-disabled h-100">
             <div class="card-body text-center p-4">
                 <div class="tool-icon-wrapper"><i class="fas fa-link fa-3x text-success"></i></div>
@@ -248,7 +324,7 @@
     
 
     <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        <div class="card tool-cardhttp://toolbox.test/ferramentas/imagem/pdf-para-imagens h-100">
+        <div class="card tool-card card-disabled h-100">
             <div class="card-body text-center p-4">
                 <div class="tool-icon-wrapper"><i class="fas fa-fingerprint fa-3x text-secondary"></i></div>
                 <h5 class="font-weight-bold mt-3 text-dark">Hash MD5/SHA256</h5>
@@ -258,15 +334,26 @@
     </div>
 
     <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        <a href="{{ route('ferramentas.utilitarios.qrcode') }}" class="tool-link">
+        <div class="card tool-card card-disabled h-100">
+            <div class="card-body text-center p-4">
+                <div class="tool-icon-wrapper"><i class="fas fa-qrcode fa-3x text-dark"></i></div>
+                <h5 class="font-weight-bold mt-3 text-dark">QR Code</h5>
+                <p class="text-muted small mb-0">Gerador em breve.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container">
+        <a href="{{ route('ferramentas.utilitarios.compactar_zip') }}" class="tool-link">
             <div class="card tool-card h-100">
                 <div class="card-body text-center p-4">
-                    <div class="tool-icon-wrapper"><i class="fas fa-qrcode fa-3x text-dark"></i></div>
-                    <h5 class="font-weight-bold mt-3 text-dark">QR Code</h5>
-                    <p class="text-muted small mb-0">Gere códigos QR para links ou textos e descarregue a imagem.</p>
+                    <div class="tool-icon-wrapper"><i class="fas fa-file-archive fa-3x text-primary"></i></div>
+                    <h5 class="font-weight-bold mt-3 text-dark">Compactar em ZIP</h5>
+                    <p class="text-muted small mb-0">Reúna até 20 arquivos em um único ZIP.</p>
                 </div>
             </div>
         </a>
+        <x-tool-favorite-button tool-key="ferramentas.utilitarios.compactar_zip" :favorited="in_array('ferramentas.utilitarios.compactar_zip', $favoritos, true)" />
     </div>
 
 </div>

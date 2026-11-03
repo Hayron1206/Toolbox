@@ -18,12 +18,10 @@
         <div class="card-body login-card-body rounded">
             <p class="login-box-msg">Esqueceu sua senha? Informe seu e-mail para receber um link de recuperação.</p>
 
-            {{-- Mensagem de sucesso quando o email é enviado --}}
             @if (session('status'))
-                <div class="alert alert-success" role="alert" style="background-color: #d4edda; border-color: #c3e6cb; color: #155724;">
-                    {{ session('status') }}
-                </div>
+                <x-system-notification type="success" title="Senha atualizada" :message="session('status')" />
             @endif
+            <x-validation-errors />
 
             <form action="{{ route('password.email') }}" method="post">
                 @csrf

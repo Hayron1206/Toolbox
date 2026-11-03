@@ -53,6 +53,12 @@ return [
             'lock_path' => storage_path('framework/cache/data'),
         ],
 
+        'history' => [
+            'driver' => 'file',
+            'path' => storage_path('framework/cache/history'),
+            'lock_path' => storage_path('framework/cache/history'),
+        ],
+
         'memcached' => [
             'driver' => 'memcached',
             'persistent_id' => env('MEMCACHED_PERSISTENT_ID'),

@@ -14,6 +14,9 @@
 @section('content')
     <div class="row">
         <div class="col-12">
+            @if (session('error'))
+                <x-system-notification type="error" title="Não foi possível juntar os PDFs" :message="session('error')" />
+            @endif
             <x-validation-errors />
 
             <x-tool-card theme="danger" padding="p-4">

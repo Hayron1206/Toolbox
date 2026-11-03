@@ -16,7 +16,7 @@ return [
     | Favicon
     |--------------------------------------------------------------------------
     */
-    'use_ico_only' => false,
+    'use_ico_only' => true,
     'use_full_favicon' => false,
 
     /*
@@ -48,7 +48,7 @@ return [
     'auth_logo' => [
         'enabled' => false,
         'img' => [
-            'path' => 'vendor/adminlte/dist/img/AdminLTELogo.png',
+            'path' => 'vendor/adminlte/dist/img/logotoolbox.png',
             'alt' => 'Auth Logo',
             'class' => '',
             'width' => 50,
@@ -185,23 +185,16 @@ return [
     */
     'menu' => [
         [
-            'type'         => 'navbar-search',
-            'text'         => 'search',
-            'topnav_right' => true,
-        ],
-        
-        
-        // Widgets de Funcionalidade (Descomente para testar)
-        [
             'type'         => 'darkmode-widget',
             'topnav_right' => true,
         ],
-        
-
-        // --- INÍCIO DO SEU MENU CUSTOMIZADO ---
-        ['header' => 'CAIXA DE FERRAMENTAS'],
-        
-        // 1. TEXTO E LISTAS
+        ['header' => 'TOOLBOX'],
+        [
+            'text'  => 'Início',
+            'route' => 'home',
+            'icon'  => 'fas fa-fw fa-home',
+        ],
+        ['header' => 'FERRAMENTAS'],
         [
             'text'    => 'Texto e Listas',
             'icon'    => 'fas fa-fw fa-file-alt',
@@ -233,8 +226,6 @@ return [
                 ],
             ],
         ],
-
-        // 2. PLANILHAS
         [
             'text'    => 'Planilhas',
             'icon'    => 'fas fa-fw fa-file-excel',
@@ -251,8 +242,6 @@ return [
                 ],
             ],
         ],
-
-        // 3. PDF E IMAGENS
         [
             'text'    => 'PDF',
             'icon'    => 'fas fa-fw fa-file-pdf',
@@ -266,6 +255,11 @@ return [
                     'text'  => 'Imagens para PDF',
                     'route' => 'ferramentas.pdf.imagens_para_pdf', 
                     'icon'  => 'fas fa-fw fa-file-image',
+                ],
+                [
+                    'text'  => 'Comprimir PDFs',
+                    'route' => 'ferramentas.pdf.comprimirpdf', 
+                    'icon'  => 'fas fa-fw fa-compress',
                 ],
             ],
         ],
@@ -291,7 +285,7 @@ return [
             ],
         ],
 
-        // 4. UTILITÁRIOS GERAIS
+        
         [
             'text'    => 'Utilitários Gerais',
             'icon'    => 'fas fa-fw fa-tools',
@@ -316,11 +310,24 @@ return [
                     'route' => 'ferramentas.utilitarios.organizador',
                     'icon'  => 'fas fa-fw fa-folder-open',
                 ],
+                [
+                    'text'  => 'Compactar em ZIP',
+                    'route' => 'ferramentas.utilitarios.compactar_zip',
+                    'icon'  => 'fas fa-fw fa-file-archive',
+                ],
             ],
         ],
-
-        // --- CONFIGURAÇÕES E AJUDA ---
         ['header' => 'SISTEMA'],
+        [
+            'text'  => 'Histórico',
+            'route' => 'historico.index',
+            'icon'  => 'fas fa-fw fa-history',
+        ],
+        [
+            'text'  => 'Favoritos',
+            'route' => 'favoritos.index',
+            'icon'  => 'fas fa-fw fa-star',
+        ],
         [
             'text'    => 'Configurações',
             'icon'    => 'fas fa-fw fa-cog',
@@ -344,6 +351,11 @@ return [
                     'target' => '_blank',
                 ],
             ],
+        ],
+        [
+            'text'  => 'Perfil',
+            'route' => 'profile.edit',
+            'icon'  => 'fas fa-fw fa-user-cog',
         ],
     ],
 
@@ -414,12 +426,27 @@ return [
             ],
         ],
         'Sweetalert2' => [
-            'active' => false,
+            'active' => true,
             'files' => [
+                [
+                    'type' => 'css',
+                    'asset' => false,
+                    'location' => 'https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css',
+                ],
                 [
                     'type' => 'js',
                     'asset' => false,
-                    'location' => '//cdn.jsdelivr.net/npm/sweetalert2@8',
+                    'location' => 'https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js',
+                ],
+            ],
+        ],
+        'SystemNotifications' => [
+            'active' => true,
+            'files' => [
+                [
+                    'type' => 'js',
+                    'asset' => true,
+                    'location' => 'js/system-notifications.js',
                 ],
             ],
         ],

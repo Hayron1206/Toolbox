@@ -11,18 +11,16 @@
     <div class="col-md-12">
         <div class="card card-primary card-outline shadow-sm">
             <div class="card-body p-4">
+                @if (session('error'))
+                    <x-system-notification type="error" title="Não foi possível processar a lista" :message="session('error')" />
+                @endif
                 
                 @if(isset($totalRemovidas))
-                    <div class="alert {{ $totalRemovidas > 0 ? 'alert-success' : 'alert-info' }} alert-dismissible fade show" role="alert">
-                        @if($totalRemovidas > 0)
-                            <i class="fas fa-check-circle mr-2"></i> <strong>Sucesso!</strong> Foram encontradas e removidas <strong>{{ $totalRemovidas }}</strong> linhas duplicadas.
-                        @else
-                            <i class="fas fa-info-circle mr-2"></i> Nenhuma linha duplicada foi encontrada no seu texto.
-                        @endif
-                        <button type="button" class="close" data-dismiss="alert" aria-label="Close">
-                            <span aria-hidden="true">&times;</span>
-                        </button>
-                    </div>
+                    <x-system-notification
+                        :type="$totalRemovidas > 0 ? 'success' : 'info'"
+                        :title="$totalRemovidas > 0 ? 'Duplicatas removidas' : 'Nenhuma duplicata encontrada'"
+                        :message="$totalRemovidas > 0 ? 'Foram removidas ' . $totalRemovidas . ' linhas duplicadas.' : 'A lista não contém linhas duplicadas.'"
+                    />
                 @endif
 
                 <form action="{{ route('ferramentas.texto.duplicatas.post') }}" method="POST">

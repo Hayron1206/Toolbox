@@ -5,7 +5,6 @@ document.addEventListener('DOMContentLoaded', function () {
     const formPdf = document.getElementById('formPdf');
     const btnSubmit = document.getElementById('btnSubmit');
     const areaLoading = document.getElementById('areaLoading');
-    const mensagemErro = document.getElementById('mensagemErro');
 
     if (!areaUpload || !inputPdf || !formPdf) return;
 
@@ -42,7 +41,6 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!inputPdf.files.length) return;
 
         btnSubmit.style.display = 'none';
-        mensagemErro.style.display = 'none';
         areaLoading.style.display = 'block';
 
         try {
@@ -56,13 +54,13 @@ document.addEventListener('DOMContentLoaded', function () {
             });
             const dados = await response.json().catch(() => ({}));
             if (!response.ok) {
-                throw new Error(dados.message || 'Ocorreu um erro no servidor.');
+                const errosValidacao = Object.values(dados.errors || {}).flat().join(' ');
+                throw new Error(dados.message || errosValidacao || 'Ocorreu um erro no servidor.');
             }
             if (!dados.redirect) throw new Error('A tela de resultado não foi localizada.');
             window.location.assign(dados.redirect);
         } catch (error) {
-            mensagemErro.textContent = error.message;
-            mensagemErro.style.display = 'block';
+            window.toolboxNotify?.('error', error.message, 'Não foi possível converter');
             areaLoading.style.display = 'none';
             btnSubmit.style.display = 'inline-block';
         }
