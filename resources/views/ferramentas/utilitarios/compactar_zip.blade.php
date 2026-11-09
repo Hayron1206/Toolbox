@@ -1,4 +1,4 @@
-@extends('adminlte::page')
+@extends('layouts.toolbox')
 
 @section('title', 'Compactar Arquivos em ZIP')
 

@@ -62,8 +62,8 @@ return [
             'route' => 'ferramentas.texto.separador',
         ],
         'ferramentas.texto.formatador' => [
-            'name' => 'Converter Maiúsculas, Minúsculas e Título',
-            'description' => 'Converta o texto para letras maiúsculas, minúsculas ou formato de título.',
+            'name' => 'Formatar Texto e Espaçamento',
+            'description' => 'Altere a caixa das letras e limpe espaços ou linhas vazias.',
             'icon' => 'fas fa-font',
             'route' => 'ferramentas.texto.formatador',
         ],

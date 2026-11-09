@@ -1,4 +1,4 @@
-@extends('adminlte::page')
+@extends('layouts.toolbox')
 
 @section('title', 'Meu Perfil')
 

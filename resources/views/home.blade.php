@@ -1,4 +1,4 @@
-@extends('adminlte::page')
+@extends('layouts.toolbox')
 
 @section('title', 'Toolbox')
 
@@ -255,7 +255,7 @@
             <div class="card shadow-sm tool-card h-100">
                 <div class="card-body text-center p-4">
                     <div class="tool-icon-wrapper"><i class="fas fa-font fa-3x text-info"></i></div>
-                    <h5 class="font-weight-bold mt-3 text-dark">Converter Maiúsculas, Minúsculas e Título</h5>
+                    <h5 class="font-weight-bold mt-3 text-dark">Formatar Texto e Espaçamento</h5>
                     <p class="text-muted small mb-0">Formate textos em maiúsculas, minúsculas ou título.</p>
                 </div>
             </div>

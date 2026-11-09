@@ -198,15 +198,18 @@ class TextoController extends Controller{
         ]);
     }
 
-    // Processa o formatador de texto (maiúsculas / minúsculas / título)
+    // Processa a formatação de caixa e espaçamento do texto.
     public function processarFormatador(Request $request){
         $request->validate([
             'texto_input' => 'required|string',
-            'acao' => 'required|string|in:maiuscula,minuscula,titulo'
+            'acao' => 'required|string|in:maiuscula,minuscula,titulo,frase',
+            'opcoes' => 'sometimes|array',
+            'opcoes.*' => 'string|in:aparar_linhas,reduzir_espacos,remover_linhas_vazias',
         ]);
 
         $texto = $request->input('texto_input');
         $acao = $request->input('acao');
+        $opcoes = array_values(array_unique($request->input('opcoes', [])));
 
         switch ($acao) {
             case 'maiuscula':
@@ -219,14 +222,35 @@ class TextoController extends Controller{
                 // mb_convert_case with MB_CASE_TITLE não funciona bem com todas as línguas; aplicar uma aproximação
                 $resultado = mb_convert_case(mb_strtolower($texto, 'UTF-8'), MB_CASE_TITLE, 'UTF-8');
                 break;
+            case 'frase':
+                $resultado = mb_strtolower($texto, 'UTF-8');
+                $resultado = preg_replace_callback(
+                    '/(^|[.!?…]\s+|\R+)(\p{L})/u',
+                    fn (array $partes) => $partes[1] . mb_strtoupper($partes[2], 'UTF-8'),
+                    $resultado
+                ) ?? $resultado;
+                break;
             default:
                 $resultado = $texto;
+        }
+
+        if (in_array('aparar_linhas', $opcoes, true)) {
+            $resultado = preg_replace('/^[ \t]+|[ \t]+$/mu', '', $resultado) ?? $resultado;
+        }
+
+        if (in_array('reduzir_espacos', $opcoes, true)) {
+            $resultado = preg_replace('/[ \t]+/u', ' ', $resultado) ?? $resultado;
+        }
+
+        if (in_array('remover_linhas_vazias', $opcoes, true)) {
+            $linhas = preg_split('/\R/u', $resultado) ?: [];
+            $resultado = implode("\n", array_filter($linhas, fn (string $linha) => trim($linha) !== ''));
         }
 
         $this->registrarOperacao(
             'ferramentas.texto.formatador',
             ['Texto de entrada (' . mb_strlen($texto, 'UTF-8') . ' caracteres)'],
-            ['acao' => $acao],
+            ['acao' => $acao, 'opcoes' => $opcoes],
             'Texto formatado',
             $resultado
         );
@@ -234,7 +258,8 @@ class TextoController extends Controller{
         return view('ferramentas.texto.formatador', [
             'textoOriginal' => $texto,
             'textoFormatado' => $resultado,
-            'acao' => $acao
+            'acao' => $acao,
+            'opcoesSelecionadas' => $opcoes,
         ]);
     }
 

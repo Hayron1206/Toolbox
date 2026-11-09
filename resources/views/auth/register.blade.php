@@ -46,6 +46,9 @@
                     <input type="password" name="password" class="form-control @error('password') is-invalid @enderror" placeholder="Senha" required>
                     <div class="input-group-append">
                         <div class="input-group-text"><span class="fas fa-lock"></span></div>
+                        <button type="button" class="btn btn-default" data-password-toggle aria-label="Mostrar senha" title="Mostrar senha" aria-pressed="false">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
                     </div>
                     @error('password')
                         <span class="invalid-feedback" role="alert"><strong>{{ $message }}</strong></span>
@@ -56,6 +59,9 @@
                     <input type="password" name="password_confirmation" class="form-control" placeholder="Confirmar senha" required>
                     <div class="input-group-append">
                         <div class="input-group-text"><span class="fas fa-lock"></span></div>
+                        <button type="button" class="btn btn-default" data-password-toggle aria-label="Mostrar senha" title="Mostrar senha" aria-pressed="false">
+                            <i class="fas fa-eye" aria-hidden="true"></i>
+                        </button>
                     </div>
                 </div>
 
@@ -72,4 +78,8 @@
         </div>
     </div>
 </div>
+@stop
+
+@section('adminlte_js')
+    @include('auth.partials.password-visibility')
 @stop

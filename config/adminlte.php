@@ -202,27 +202,27 @@ return [
                 [
                     'text'  => 'Comparador de Listas',
                     'route' => 'ferramentas.texto.comparador',
-                    'icon'  => 'far fa-fw fa-circle',
+                    'icon'  => 'fas fa-fw fa-not-equal',
                 ],
                 [
                     'text'  => 'Limpar Caracteres e Extrair Números',
                     'route' => 'ferramentas.texto.limpador',
-                    'icon'  => 'far fa-fw fa-circle',
+                    'icon'  => 'fas fa-fw fa-broom',
                 ],
                 [
                     'text'  => 'Remover Linhas Duplicadas',
                     'route' => 'ferramentas.texto.duplicatas',
-                    'icon'  => 'far fa-fw fa-circle',
+                    'icon'  => 'fas fa-fw fa-copy',
                 ],
                 [
                     'text'  => 'Dividir Lista em Grupos',
                     'route' => 'ferramentas.texto.separador',
-                    'icon'  => 'far fa-fw fa-circle',
+                    'icon'  => 'fas fa-fw fa-list-ol',
                 ],
                 [
-                    'text'  => 'Converter Maiúsculas, Minúsculas e Título',
+                    'text'  => 'Formatar Texto e Espaçamento',
                     'route' => 'ferramentas.texto.formatador',
-                    'icon'  => 'far fa-fw fa-circle',
+                    'icon'  => 'fas fa-fw fa-font',
                 ],
             ],
         ],
