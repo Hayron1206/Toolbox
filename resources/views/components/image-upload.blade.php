@@ -2,7 +2,7 @@
     <label for="imagens">Escolha as Imagens (Selecione várias)</label>
 
     <div class="input-group custom-file-upload">
-        <input type="file" id="imagens" name="imagens[]" accept="image/*" multiple required>
+        <x-file-upload id="imagens" name="imagens[]" accept=".jpg,.jpeg,.png,.webp" multiple required :show-accepted-types="false" />
         <input type="text" class="form-control form-control-falso" id="input-falso-texto" readonly placeholder="Clique para selecionar imagens do PC...">
 
         <div class="input-group-append" style="cursor: pointer;" onclick="limparArquivos()" title="Limpar Tudo">

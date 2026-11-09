@@ -39,6 +39,7 @@ class ArquivoResultadoService
             'nome_arquivo' => $nomeArquivo,
             'mime_type' => $mimeType,
             'caminho' => $caminhoFinal,
+            'tool_key' => $toolKey,
             'criado_em' => now()->toIso8601String(),
         ], JSON_THROW_ON_ERROR));
 

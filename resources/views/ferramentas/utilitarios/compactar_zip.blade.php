@@ -13,13 +13,13 @@
                 <form action="{{ route('ferramentas.utilitarios.compactar_zip.post') }}" method="POST" enctype="multipart/form-data" id="form-compactar-zip">
                     @csrf
                     <x-validation-errors />
-                    <x-adminlte-input-file id="arquivos" name="arquivos[]" label="Arquivos a compactar (até 20)" placeholder="Selecione os arquivos..." legend="Procurar" multiple>
-                        <x-slot name="prependSlot">
-                            <div class="input-group-text bg-primary">
-                                <i class="fas fa-upload"></i>
-                            </div>
-                        </x-slot>
-                    </x-adminlte-input-file>
+                    <div class="form-group">
+                        <label for="arquivos">Arquivos a compactar (até 20)</label>
+                        <div class="custom-file">
+                            <x-file-upload id="arquivos" name="arquivos[]" multiple required class="custom-file-input" />
+                            <label class="custom-file-label" for="arquivos">Selecione os arquivos...</label>
+                        </div>
+                    </div>
                     <small class="form-text text-muted mb-3">Cada arquivo pode ter até 20 MB.</small>
                     <div class="form-group">
                         <label for="nome">Nome do ZIP (opcional)</label>

@@ -333,6 +333,11 @@ return [
             'icon'    => 'fas fa-fw fa-cog',
             'submenu' => [
                 [
+                    'text'  => 'Perfil',
+                    'route' => 'profile.edit',
+                    'icon'  => 'fas fa-fw fa-user-cog',
+                ],
+                [
                     'text'   => 'Demo AdminLTE (Local)',
                     'url'    => 'adminlte-demo/index.html',
                     'icon'   => 'fas fa-fw fa-desktop',
@@ -352,11 +357,7 @@ return [
                 ],
             ],
         ],
-        [
-            'text'  => 'Perfil',
-            'route' => 'profile.edit',
-            'icon'  => 'fas fa-fw fa-user-cog',
-        ],
+        
     ],
 
     /*

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\ArquivoResultadoService;
+use App\Services\PdfCompressionService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use iio\libmergepdf\Merger;
@@ -10,7 +11,10 @@ use TCPDF;
 
 class PdfController extends Controller
 {
-    public function __construct(private readonly ArquivoResultadoService $resultados)
+    public function __construct(
+        private readonly ArquivoResultadoService $resultados,
+        private readonly PdfCompressionService $compressor
+    )
     {
     }
 
@@ -60,6 +64,45 @@ class PdfController extends Controller
 
         } catch (\Exception $e) {
             return back()->with('error', 'Ocorreu um erro ao juntar os PDFs: ' . $e->getMessage());
+        }
+    }
+
+    public function comprimirPdf()
+    {
+        return view('ferramentas.pdf.comprimirpdf');
+    }
+
+    public function processarComprimirPdf(Request $request)
+    {
+        $request->validate([
+            'pdf' => 'required|file|mimes:pdf|max:10240',
+            'qualidade' => 'required|in:alta,media,baixa',
+        ]);
+
+        $qualidade = $request->input('qualidade', 'media');
+        $pdf = $request->file('pdf');
+        $nomeArquivo = pathinfo($pdf->getClientOriginalName(), PATHINFO_FILENAME) . '_comprimido.pdf';
+
+        try {
+            $caminhoTemp = $this->compressor->comprimir($pdf, $qualidade);
+
+            return $this->responderResultado($request, $this->resultados->criar(
+                $caminhoTemp,
+                $nomeArquivo,
+                'application/pdf',
+                (int) auth()->id(),
+                'ferramentas.pdf.comprimirpdf',
+                [
+                    'input_files' => [$pdf->getClientOriginalName()],
+                    'options' => [
+                        'quality' => $qualidade,
+                    ],
+                ]
+            ));
+        } catch (\RuntimeException $exception) {
+            report($exception);
+
+            return back()->withInput()->with('error', $exception->getMessage());
         }
     }
 

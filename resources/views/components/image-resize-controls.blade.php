@@ -1,7 +1,7 @@
 <div class="form-group">
     <label for="imagem">Escolha uma Imagem (JPG, PNG, GIF, WEBP)</label>
     <div class="custom-file">
-        <input type="file" class="custom-file-input" id="imagem" name="imagem" accept="image/*" required>
+        <x-file-upload id="imagem" name="imagem" accept=".jpg,.jpeg,.png,.gif,.webp" required class="custom-file-input" :show-accepted-types="false" />
         <label class="custom-file-label" for="imagem">Selecionar arquivo</label>
     </div>
     <small id="nomeArquivoSelecionado" class="form-text text-muted mt-2 d-none">Nenhum arquivo selecionado</small>
