@@ -3,7 +3,7 @@
 @section('title', 'Remover Duplicatas')
 
 @section('content_header')
-    <x-tool-header icon="fas fa-copy" title="Remover Linhas Duplicadas" description="Remova itens repetidos de uma lista preservando o conteúdo útil." />
+    <x-tool-header icon="fas fa-copy" title="Remover Linhas Duplicadas" description="Remova linhas repetidas e mantenha uma ocorrência de cada item da lista." />
 @stop
 
 @section('content')

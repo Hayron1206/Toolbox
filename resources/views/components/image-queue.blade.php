@@ -1,3 +1,18 @@
+@props([
+    'variant' => 'ordered',
+    'listId' => 'lista-arquivos',
+    'inputId' => 'imagens',
+])
+
+@if ($variant === 'simple')
+    <ul
+        id="{{ $listId }}"
+        class="list-group image-order-list d-none"
+        data-image-queue="simple"
+        data-input-id="{{ $inputId }}"
+        aria-live="polite"
+    ></ul>
+@else
 <input type="hidden" name="ordem_imagens" id="ordem_imagens" value="">
 
 <div class="form-group mb-0">
@@ -17,3 +32,4 @@
         <li class="list-group-item text-muted text-center bg-light mt-4" style="border: none;">Nenhuma imagem selecionada ainda.</li>
     </ul>
 </div>
+@endif

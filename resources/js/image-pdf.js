@@ -1,4 +1,87 @@
 document.addEventListener('DOMContentLoaded', function () {
+    function formatarTamanhoArquivo(bytes) {
+        if (bytes < 1024) return `${bytes} B`;
+        if (bytes < 1024 * 1024) {
+            return `${(bytes / 1024).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} KB`;
+        }
+
+        return `${(bytes / (1024 * 1024)).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} MB`;
+    }
+
+    document.querySelectorAll('[data-image-queue="simple"]').forEach(queue => {
+        const inputImagem = document.getElementById(queue.dataset.inputId);
+        if (!inputImagem) return;
+
+        const labelUpload = inputImagem.parentElement?.querySelector('.custom-file-label');
+
+        function mostrarPreviews() {
+            (queue.previewUrls || []).forEach(url => URL.revokeObjectURL(url));
+            queue.previewUrls = [];
+            queue.replaceChildren();
+
+            const arquivos = Array.from(inputImagem.files || []);
+            queue.classList.toggle('d-none', arquivos.length === 0);
+            if (labelUpload) {
+                labelUpload.textContent = arquivos.length
+                    ? `${arquivos.length} arquivo(s) selecionado(s)`
+                    : 'Selecione uma ou mais imagens...';
+            }
+
+            arquivos.forEach((arquivo, indice) => {
+                const item = document.createElement('li');
+                item.className = 'image-file-item';
+
+                const thumb = document.createElement('div');
+                thumb.className = 'image-thumb';
+                const preview = document.createElement('img');
+                const previewUrl = URL.createObjectURL(arquivo);
+                queue.previewUrls.push(previewUrl);
+                preview.src = previewUrl;
+                preview.alt = `Prévia de ${arquivo.name}`;
+                preview.style.objectFit = 'contain';
+                preview.style.background = '#f8f9fa';
+                thumb.appendChild(preview);
+
+                const meta = document.createElement('div');
+                meta.className = 'image-file-meta';
+                const nome = document.createElement('div');
+                nome.className = 'image-file-name-wrap';
+                const textoNome = document.createElement('span');
+                textoNome.className = 'image-file-name';
+                textoNome.textContent = arquivo.name;
+                nome.appendChild(textoNome);
+
+                const extensao = arquivo.name.includes('.')
+                    ? arquivo.name.split('.').pop().toUpperCase()
+                    : 'SEM EXTENSÃO';
+                const detalhes = document.createElement('span');
+                detalhes.className = 'image-file-size';
+                detalhes.textContent = `${extensao} · Tamanho: ${formatarTamanhoArquivo(arquivo.size)}`;
+
+                const acoes = document.createElement('div');
+                acoes.className = 'image-actions';
+                const remover = document.createElement('button');
+                remover.type = 'button';
+                remover.className = 'image-delete-btn';
+                remover.title = 'Remover imagem';
+                remover.setAttribute('aria-label', `Remover ${arquivo.name}`);
+                remover.innerHTML = '<i class="fa fa-trash" aria-hidden="true"></i>';
+                remover.addEventListener('click', function () {
+                    window.ToolboxFileQueue?.removeFileAt(inputImagem, indice);
+                    mostrarPreviews();
+                });
+                acoes.appendChild(remover);
+
+                meta.append(nome, detalhes, acoes);
+                item.append(thumb, meta);
+                queue.appendChild(item);
+            });
+        }
+
+        inputImagem.addEventListener('change', mostrarPreviews);
+        mostrarPreviews();
+    });
+
     const inputImagem = document.getElementById('imagens');
     const inputFalso = document.getElementById('input-falso-texto');
     const listaArquivos = document.getElementById('lista-arquivos');
@@ -58,9 +141,8 @@ document.addEventListener('DOMContentLoaded', function () {
     function atualizarResumo() {
         const arquivos = Array.from(inputImagem.files || []);
         const tamanhoTotal = arquivos.reduce((total, file) => total + file.size, 0);
-        const tamanhoEmMb = (tamanhoTotal / (1024 * 1024)).toFixed(2);
         resumoArquivos.textContent = arquivos.length
-            ? `${arquivos.length} imagem(ns) - ${tamanhoEmMb} MB`
+            ? `${arquivos.length} imagem(ns) · Tamanho total: ${formatarTamanhoArquivo(tamanhoTotal)}`
             : 'Nenhuma imagem';
     }
 
@@ -242,7 +324,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const tamanho = document.createElement('span');
             tamanho.className = 'image-file-size';
-            tamanho.textContent = `${(file.size / (1024 * 1024)).toFixed(2)} MB`;
+            tamanho.textContent = `Tamanho: ${formatarTamanhoArquivo(file.size)}`;
 
             const acciones = document.createElement('div');
             acciones.className = 'image-actions';

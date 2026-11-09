@@ -26,6 +26,15 @@
                 <form id="formJuntarPdf" action="{{ route('ferramentas.pdf.juntar.post') }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     <x-pdf-upload />
+                    <x-adminlte-input
+                        name="nome_arquivo"
+                        type="text"
+                        label="Nome do arquivo (opcional)"
+                        maxlength="100"
+                        value="{{ old('nome_arquivo') }}"
+                        placeholder="pdf_unido"
+                    />
+                    <small class="form-text text-muted mb-3">A extensão .pdf será adicionada automaticamente.</small>
                     <x-pdf-queue />
 
                     <div class="d-flex justify-content-center mt-2">
@@ -44,3 +53,4 @@
 @section('js')
     @vite('resources/js/app.js')
 @stop
+

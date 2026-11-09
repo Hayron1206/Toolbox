@@ -122,7 +122,18 @@
         <x-tool-favorite-button tool-key="ferramentas.imagem.redimensionar" :favorited="in_array('ferramentas.imagem.redimensionar', $favoritos, true)" />
     </div>
 
-    
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+        <a href="{{ route('ferramentas.imagem.conversor_imagem') }}" class="tool-link">
+            <div class="card shadow-sm tool-card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="tool-icon-wrapper"><i class="fas fa-file-image fa-3x text-warning"></i></div>
+                    <h5 class="font-weight-bold mt-3 text-dark">Conversor de Imagens</h5>
+                    <p class="text-muted small mb-0">Converta imagens entre diferentes formatos.</p>
+                </div>
+            </div>
+        </a>
+        <x-tool-favorite-button tool-key="ferramentas.imagem.conversor_imagem" :favorited="in_array('ferramentas.imagem.conversor_imagem', $favoritos, true)" />
+    </div>
 
     
 
@@ -192,7 +203,7 @@
             <div class="card shadow-sm tool-card h-100">
                 <div class="card-body text-center p-4">
                     <div class="tool-icon-wrapper"><i class="fas fa-not-equal fa-3x text-primary"></i></div>
-                    <h5 class="font-weight-bold mt-3 text-dark">Comparar Listas</h5>
+                    <h5 class="font-weight-bold mt-3 text-dark">Comparador de Listas</h5>
                     <p class="text-muted small mb-0">Cruze duas listas para encontrar interseções ou diferenças.</p>
                 </div>
             </div>
@@ -205,7 +216,7 @@
             <div class="card shadow-sm tool-card h-100">
                 <div class="card-body text-center p-4">
                     <div class="tool-icon-wrapper"><i class="fas fa-broom fa-3x text-success"></i></div>
-                    <h5 class="font-weight-bold mt-3 text-dark">Limpador</h5>
+                    <h5 class="font-weight-bold mt-3 text-dark">Limpar Caracteres e Extrair Números</h5>
                     <p class="text-muted small mb-0">Remova caracteres especiais ou extraia apenas números de um texto.</p>
                 </div>
             </div>
@@ -218,7 +229,7 @@
             <div class="card shadow-sm tool-card h-100">
                 <div class="card-body text-center p-4">
                     <div class="tool-icon-wrapper"><i class="fas fa-copy fa-3x text-danger"></i></div>
-                    <h5 class="font-weight-bold mt-3 text-dark">Duplicatas</h5>
+                    <h5 class="font-weight-bold mt-3 text-dark">Remover Linhas Duplicadas</h5>
                     <p class="text-muted small mb-0">Analise um .txt para extrair valores únicos e separar os repetidos.</p>
                 </div>
             </div>
@@ -231,7 +242,7 @@
             <div class="card shadow-sm tool-card h-100">
                 <div class="card-body text-center p-4">
                     <div class="tool-icon-wrapper"><i class="fas fa-list-ol fa-3x text-warning"></i></div>
-                    <h5 class="font-weight-bold mt-3 text-dark">Separador Listas</h5>
+                    <h5 class="font-weight-bold mt-3 text-dark">Dividir Lista em Grupos</h5>
                     <p class="text-muted small mb-0">Divida uma lista gigante em blocos menores com um clique.</p>
                 </div>
             </div>
@@ -244,7 +255,7 @@
             <div class="card shadow-sm tool-card h-100">
                 <div class="card-body text-center p-4">
                     <div class="tool-icon-wrapper"><i class="fas fa-font fa-3x text-info"></i></div>
-                    <h5 class="font-weight-bold mt-3 text-dark">Formatador de Texto</h5>
+                    <h5 class="font-weight-bold mt-3 text-dark">Converter Maiúsculas, Minúsculas e Título</h5>
                     <p class="text-muted small mb-0">Formate textos em maiúsculas, minúsculas ou título.</p>
                 </div>
             </div>
@@ -356,3 +367,4 @@
 
 </div>
 @stop
+

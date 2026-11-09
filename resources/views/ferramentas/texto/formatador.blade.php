@@ -1,9 +1,9 @@
 @extends('adminlte::page')
 
-@section('title', 'Formatador de Texto')
+@section('title', 'Converter Maiúsculas, Minúsculas e Título')
 
 @section('content_header')
-    <x-tool-header icon="fas fa-font" title="Formatador de Texto" description="Converta texto para MAIÚSCULAS, minúsculas ou Título." />
+    <x-tool-header icon="fas fa-font" title="Converter Maiúsculas, Minúsculas e Título" description="Altere a caixa do texto para letras maiúsculas, minúsculas ou formato de título." />
 @stop
 
 @section('content')

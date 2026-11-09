@@ -177,7 +177,7 @@ class ImagemController extends Controller
     }
 
     // ==========================================
-    // 3. PDF PARA IMAGENS (AGORA USANDO PYTHON!)
+    // 3. PDF PARA IMAGENS
     // ==========================================
     public function pdfParaImagens()
     {
@@ -339,6 +339,122 @@ class ImagemController extends Controller
         return $request->expectsJson()
             ? response()->json(['redirect' => $url])
             : redirect()->to($url);
+    }
+
+    // ==========================================
+    // 4. Conversor de Imagem (PNG, JPG, WEBP)
+    // ==========================================
+
+    public function conversorImagem()
+    {
+        return view('ferramentas.imagem.conversor_imagem');
+    }
+
+    public function processarConversorImagem(Request $request)
+    {
+        $request->validate([
+            'imagens' => 'required|array|min:1|max:20',
+            'imagens.*' => 'required|file|mimes:jpeg,jpg,png,gif,webp,bmp,avif|max:10240',
+            'formato_destino' => 'required|in:jpeg,png,webp,gif,bmp,avif',
+            'qualidade' => 'required|in:alta,equilibrada,compacta',
+            'nome_arquivo' => ['nullable', 'string', 'max:100', 'regex:/^[\pL\pN _.-]+$/u'],
+        ]);
+
+        if (!class_exists(ZipArchive::class) && count($request->file('imagens')) > 1) {
+            return back()->withInput()->withErrors([
+                'imagens' => 'A extensão Zip do PHP precisa estar habilitada para baixar várias imagens juntas.',
+            ]);
+        }
+
+        $arquivos = $request->file('imagens');
+        $extensaoDestino = $request->input('formato_destino');
+        $qualidade = ['alta' => 92, 'equilibrada' => 76, 'compacta' => 55][$request->input('qualidade')];
+        $extensaoArquivo = $extensaoDestino === 'jpeg' ? 'jpg' : $extensaoDestino;
+        $diretorioTemp = storage_path('app/temp_conversor_' . uniqid('', true));
+        File::makeDirectory($diretorioTemp, 0755, true);
+        $caminhoZip = $diretorioTemp . DIRECTORY_SEPARATOR . 'imagens_convertidas.zip';
+        $zip = null;
+
+        try {
+            if (count($arquivos) > 1) {
+                $zip = new ZipArchive();
+                if ($zip->open($caminhoZip, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
+                    throw new \RuntimeException('Não foi possível criar o arquivo ZIP.');
+                }
+            }
+
+            $manager = new ImageManager(new Driver());
+            foreach ($arquivos as $indice => $arquivo) {
+                $nomeBase = pathinfo($arquivo->getClientOriginalName(), PATHINFO_FILENAME);
+                $nomeSeguro = preg_replace('/[^A-Za-z0-9_-]+/', '_', $nomeBase) ?: 'imagem';
+                $nomeSaida = count($arquivos) > 1
+                    ? sprintf('%02d_%s_convertida.%s', $indice + 1, $nomeSeguro, $extensaoArquivo)
+                    : $nomeSeguro . '_convertida.' . $extensaoArquivo;
+                $caminhoSaida = $diretorioTemp . DIRECTORY_SEPARATOR . $nomeSaida;
+                $imagem = $manager->read($arquivo->getPathname());
+
+                if (in_array($extensaoDestino, ['jpeg', 'webp', 'avif'], true)) {
+                    $imagem->save($caminhoSaida, quality: $qualidade);
+                } else {
+                    if ($extensaoDestino === 'png') {
+                        $cores = ['alta' => 256, 'equilibrada' => 192, 'compacta' => 128][$request->input('qualidade')];
+                        $imagem->reduceColors($cores);
+                    }
+                    $imagem->save($caminhoSaida);
+                }
+
+                if ($zip !== null) {
+                    if (!$zip->addFile($caminhoSaida, $nomeSaida)) {
+                        throw new \RuntimeException("Não foi possível adicionar {$nomeSaida} ao ZIP.");
+                    }
+                    $zip->setCompressionName($nomeSaida, ZipArchive::CM_DEFLATE);
+                }
+            }
+
+            if ($zip !== null && !$zip->close()) {
+                throw new \RuntimeException('Não foi possível finalizar o arquivo ZIP.');
+            }
+
+            $resultadoZip = count($arquivos) > 1;
+            $caminhoResultado = $resultadoZip ? $caminhoZip : $diretorioTemp . DIRECTORY_SEPARATOR . pathinfo($arquivos[0]->getClientOriginalName(), PATHINFO_FILENAME) . '_convertida.' . $extensaoArquivo;
+            if (!$resultadoZip) {
+                $nomeBase = pathinfo($arquivos[0]->getClientOriginalName(), PATHINFO_FILENAME);
+                $nomeSeguro = preg_replace('/[^A-Za-z0-9_-]+/', '_', $nomeBase) ?: 'imagem';
+                $caminhoResultado = $diretorioTemp . DIRECTORY_SEPARATOR . $nomeSeguro . '_convertida.' . $extensaoArquivo;
+            }
+
+            $nomeSolicitado = trim((string) $request->input('nome_arquivo', ''));
+            $nomeSolicitado = $nomeSolicitado !== ''
+                ? (preg_replace('/[^\pL\pN_-]+/u', '_', pathinfo($nomeSolicitado, PATHINFO_FILENAME)) ?: '')
+                : '';
+            $nomeResultado = $resultadoZip
+                ? (($nomeSolicitado !== '' ? $nomeSolicitado : 'imagens_convertidas') . '.zip')
+                : (($nomeSolicitado !== '' ? $nomeSolicitado : pathinfo($caminhoResultado, PATHINFO_FILENAME)) . '.' . $extensaoArquivo);
+            $mimeResultado = $resultadoZip ? 'application/zip' : (mime_content_type($caminhoResultado) ?: 'application/octet-stream');
+            $token = $this->resultados->criar(
+                $caminhoResultado,
+                $nomeResultado,
+                $mimeResultado,
+                (int) auth()->id(),
+                'ferramentas.imagem.conversor_imagem',
+                [
+                    'input_files' => array_map(fn ($arquivo) => $arquivo->getClientOriginalName(), $arquivos),
+                    'options' => ['format' => $extensaoDestino, 'quality' => $request->input('qualidade'), 'batch' => $resultadoZip],
+                ]
+            );
+
+            File::deleteDirectory($diretorioTemp);
+            return $this->responderResultado($request, $token);
+        } catch (\Throwable $e) {
+            if ($zip instanceof ZipArchive) {
+                @$zip->close();
+            }
+            File::deleteDirectory($diretorioTemp);
+            report($e);
+            return back()->withInput()->withErrors([
+                'imagens' => 'Não foi possível converter os arquivos. Confira os formatos e tente novamente.',
+            ]);
+        }
     }
 
     private function salvarImagemComQualidade($imagem, string $extensao, int $qualidade, string $origem, string $destino): void

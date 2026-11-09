@@ -108,11 +108,11 @@ document.addEventListener('DOMContentLoaded', function () {
 
             const sizeSpan = document.createElement('span');
             sizeSpan.className = 'pdf-file-label';
-            sizeSpan.textContent = `${(file.size / 1024 / 1024).toFixed(2)} MB`;
-            const actions = document.createElement('div');
-            actions.className = 'pdf-actions';
-            actions.appendChild(criarBotaoExcluir(index));
-            meta.append(nameWrap, sizeSpan, actions);
+            const tamanho = file.size < 1024 * 1024
+                ? `${(file.size / 1024).toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 })} KB`
+                : `${(file.size / (1024 * 1024)).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} MB`;
+            sizeSpan.textContent = `Tamanho: ${tamanho}`;
+            meta.append(nameWrap, sizeSpan);
             item.append(itemTop, thumb, meta);
             listaFicheiros.appendChild(item);
 
@@ -169,3 +169,4 @@ document.addEventListener('DOMContentLoaded', function () {
         }, 4000);
     });
 });
+

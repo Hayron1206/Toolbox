@@ -11,3 +11,6 @@ Route::post('/imagem/comprimir', [ImagemController::class, 'processarComprimir']
 
 Route::get('/imagem/pdf-para-imagens', [ImagemController::class, 'pdfParaImagens'])->name('imagem.pdf_para_imagens');
 Route::post('/imagem/pdf-para-imagens', [ImagemController::class, 'processarPdfParaImagens'])->name('imagem.pdf_para_imagens.post');
+
+Route::get('/imagem/conversor_img', [ImagemController::class, 'conversorImagem'])->name('imagem.conversor_imagem');
+Route::post('/imagem/conversor_img', [ImagemController::class, 'processarConversorImagem'])->name('imagem.conversor_imagem.post');

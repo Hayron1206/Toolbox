@@ -205,22 +205,22 @@ return [
                     'icon'  => 'far fa-fw fa-circle',
                 ],
                 [
-                    'text'  => 'Limpador de Caracteres',
+                    'text'  => 'Limpar Caracteres e Extrair Números',
                     'route' => 'ferramentas.texto.limpador',
                     'icon'  => 'far fa-fw fa-circle',
                 ],
                 [
-                    'text'  => 'Detector de Duplicatas',
+                    'text'  => 'Remover Linhas Duplicadas',
                     'route' => 'ferramentas.texto.duplicatas',
                     'icon'  => 'far fa-fw fa-circle',
                 ],
                 [
-                    'text'  => 'Separador de Listas',
+                    'text'  => 'Dividir Lista em Grupos',
                     'route' => 'ferramentas.texto.separador',
                     'icon'  => 'far fa-fw fa-circle',
                 ],
                 [
-                    'text'  => 'Formatador de Texto',
+                    'text'  => 'Converter Maiúsculas, Minúsculas e Título',
                     'route' => 'ferramentas.texto.formatador',
                     'icon'  => 'far fa-fw fa-circle',
                 ],
@@ -281,6 +281,11 @@ return [
                     'text'  => 'PDF para Imagens',
                     'route' => 'ferramentas.imagem.pdf_para_imagens', 
                     'icon'  => 'fas fa-fw fa-file-pdf',
+                ],
+                [
+                    'text'  => 'Conversor de Imagens',
+                    'route' => 'ferramentas.imagem.conversor_imagem', 
+                    'icon'  => 'fas fa-exchange-alt',
                 ],
             ],
         ],

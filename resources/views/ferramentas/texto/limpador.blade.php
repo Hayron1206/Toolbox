@@ -1,9 +1,9 @@
 @extends('adminlte::page')
 
-@section('title', 'Limpador de Caracteres')
+@section('title', 'Limpar Caracteres e Extrair Números')
 
 @section('content_header')
-    <x-tool-header icon="fas fa-broom" title="Limpador de Caracteres Especiais" description="Limpe caracteres especiais e normalize o texto informado." />
+    <x-tool-header icon="fas fa-broom" title="Limpar Caracteres e Extrair Números" description="Remova caracteres especiais ou mantenha apenas os números do texto." />
 @stop
 
 @section('content')

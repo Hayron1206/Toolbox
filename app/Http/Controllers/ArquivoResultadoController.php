@@ -82,7 +82,12 @@ class ArquivoResultadoController extends Controller
                 'tema' => 'info',
                 'retorno' => $toolKey,
             ],
-            'ferramentas.imagem.comprimir' => [
+            'ferramentas.imagem.conversor_imagem' => [
+                'titulo' => 'Imagem convertida',
+                'icone' => 'fas fa-exchange-alt',
+                'tema' => 'warning',
+                'retorno' => $toolKey,
+            ],            'ferramentas.imagem.comprimir' => [
                 'titulo' => $extensao === 'zip' ? 'Imagens comprimidas' : 'Imagem comprimida',
                 'icone' => 'fas fa-compress-arrows-alt',
                 'tema' => 'primary',
@@ -143,6 +148,7 @@ class ArquivoResultadoController extends Controller
         };
     }
 }
+
 
 
 

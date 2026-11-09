@@ -3,7 +3,7 @@
 @section('title', 'Comparador de Listas')
 
 @section('content_header')
-    <x-tool-header icon="fas fa-not-equal" title="Comparador de Listas" description="Compare duas listas e identifique itens exclusivos ou compartilhados." />
+    <x-tool-header icon="fas fa-not-equal" title="Comparador de Listas" description="Compare duas listas e identifique os itens em comum e os que aparecem somente em cada uma." />
 @stop
 
 @section('content')

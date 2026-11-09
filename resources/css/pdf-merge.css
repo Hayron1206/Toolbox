@@ -106,13 +106,7 @@
     text-transform: uppercase;
 }
 
-.pdf-actions {
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    gap: 6px;
-    width: 100%;
-}
+
 
 .pdf-delete-btn {
     border: none;
@@ -143,3 +137,4 @@
 @media (max-width: 480px) {
     .pdf-order-list { grid-template-columns: 1fr; }
 }
+

@@ -14,7 +14,12 @@ return [
             'icon' => 'fas fa-compress-arrows-alt',
             'route' => 'ferramentas.imagem.comprimir',
         ],
-        'ferramentas.imagem.pdf_para_imagens' => [
+        'ferramentas.imagem.conversor_imagem' => [
+            'name' => 'Conversor de Imagens',
+            'description' => 'Converta imagens para os formatos JPG, PNG ou WEBP.',
+            'icon' => 'fas fa-exchange-alt',
+            'route' => 'ferramentas.imagem.conversor_imagem',
+        ],        'ferramentas.imagem.pdf_para_imagens' => [
             'name' => 'PDF para Imagens',
             'description' => 'Extraia as páginas de um ou vários PDFs como imagens.',
             'icon' => 'fas fa-file-export',
@@ -33,32 +38,32 @@ return [
             'route' => 'ferramentas.pdf.imagens_para_pdf',
         ],
         'ferramentas.texto.comparador' => [
-            'name' => 'Comparar Listas',
+            'name' => 'Comparador de Listas',
             'description' => 'Encontre interseções e diferenças entre duas listas.',
             'icon' => 'fas fa-not-equal',
             'route' => 'ferramentas.texto.comparador',
         ],
         'ferramentas.texto.limpador' => [
-            'name' => 'Limpador de Texto',
-            'description' => 'Remova caracteres e mantenha apenas o conteúdo necessário.',
+            'name' => 'Limpar Caracteres e Extrair Números',
+            'description' => 'Remova caracteres especiais ou mantenha apenas os números do texto.',
             'icon' => 'fas fa-broom',
             'route' => 'ferramentas.texto.limpador',
         ],
         'ferramentas.texto.duplicatas' => [
-            'name' => 'Detector de Duplicatas',
-            'description' => 'Separe valores repetidos e únicos em uma lista.',
+            'name' => 'Remover Linhas Duplicadas',
+            'description' => 'Remova linhas repetidas de uma lista e mantenha uma ocorrência de cada item.',
             'icon' => 'fas fa-copy',
             'route' => 'ferramentas.texto.duplicatas',
         ],
         'ferramentas.texto.separador' => [
-            'name' => 'Separador de Listas',
-            'description' => 'Divida listas em grupos menores.',
+            'name' => 'Dividir Lista em Grupos',
+            'description' => 'Separe uma lista em grupos com a quantidade de itens que você escolher.',
             'icon' => 'fas fa-list-ol',
             'route' => 'ferramentas.texto.separador',
         ],
         'ferramentas.texto.formatador' => [
-            'name' => 'Formatador de Texto',
-            'description' => 'Altere o texto para maiúsculas, minúsculas ou título.',
+            'name' => 'Converter Maiúsculas, Minúsculas e Título',
+            'description' => 'Converta o texto para letras maiúsculas, minúsculas ou formato de título.',
             'icon' => 'fas fa-font',
             'route' => 'ferramentas.texto.formatador',
         ],
@@ -76,5 +81,6 @@ return [
         ],
     ],
 ];
+
 
 

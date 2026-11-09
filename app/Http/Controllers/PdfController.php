@@ -30,6 +30,7 @@ class PdfController extends Controller
         $request->validate([
             'pdfs' => 'required|array',
             'pdfs.*' => 'mimes:pdf|max:10240', // Max 10MB por ficheiro (pode ajustar)
+            'nome_arquivo' => 'nullable|string|max:100',
         ], [
             'pdfs.required' => 'Tem de selecionar pelo menos um ficheiro PDF.',
             'pdfs.*.mimes' => 'Apenas ficheiros com a extensão .pdf são permitidos.'
@@ -45,7 +46,9 @@ class PdfController extends Controller
 
             // Gera o ficheiro final em memória
             $pdfFinal = $merger->merge();
-            $nomeFicheiro = 'pdf_unido_' . date('Ymd_His') . '.pdf';
+            $nomeBase = pathinfo(trim((string) $request->input('nome_arquivo', '')), PATHINFO_FILENAME);
+            $nomeBase = Str::slug($nomeBase, '_');
+            $nomeFicheiro = ($nomeBase !== '' ? $nomeBase : 'pdf_unido_' . date('Ymd_His')) . '.pdf';
 
             $caminhoTemp = storage_path('app/temp_' . Str::random(24) . '.pdf');
             file_put_contents($caminhoTemp, $pdfFinal);
@@ -62,8 +65,14 @@ class PdfController extends Controller
                 ]
             ));
 
-        } catch (\Exception $e) {
-            return back()->with('error', 'Ocorreu um erro ao juntar os PDFs: ' . $e->getMessage());
+        } catch (\Throwable $e) {
+            report($e);
+
+            $mensagemErro = str_contains(mb_strtolower($e->getMessage()), 'encrypted and cannot be processed with fpdi')
+                ? 'Um ou mais PDFs estão protegidos por senha. Remova a senha ou a proteção dos arquivos e envie-os novamente para juntar.'
+                : 'Não foi possível juntar os PDFs. Confira se os arquivos são válidos e tente novamente.';
+
+            return back()->with('error', $mensagemErro);
         }
     }
 
@@ -251,3 +260,5 @@ class PdfController extends Controller
     }
 
 }
+
+

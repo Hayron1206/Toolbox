@@ -1,9 +1,9 @@
 @extends('adminlte::page')
 
-@section('title', 'Separador de Listas')
+@section('title', 'Dividir Lista em Grupos')
 
 @section('content_header')
-    <x-tool-header icon="fas fa-layer-group" title="Separador de Listas em Grupos" description="Divida uma lista em grupos com a quantidade de itens que escolher." />
+    <x-tool-header icon="fas fa-layer-group" title="Dividir Lista em Grupos" description="Escolha quantos itens cada grupo deve conter e divida a lista automaticamente." />
 @stop
 
 @section('content')
