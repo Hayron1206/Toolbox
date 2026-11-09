@@ -1,0 +1,6 @@
+# Executar todos os testes do Toolbox
+Set-Location C:\laragon\www\Toolbox
+php artisan test --compact
+
+# Executar somente os testes funcionais das ferramentas de produtividade
+php artisan test --filter=ProductivityToolsTest --compact
