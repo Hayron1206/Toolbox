@@ -209,7 +209,7 @@ class ToolHistoryAndFavoritesTest extends TestCase
 
         $this->get(route('historico.index'))
             ->assertOk()
-            ->assertSee('Comparar Listas')
+            ->assertSee('Comparador de Listas')
             ->assertSee('Lista A (3 itens)');
     }
 }
