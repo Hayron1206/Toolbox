@@ -1,59 +1,84 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Toolbox
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Plataforma web de produtividade digital construída com Laravel. O Toolbox reúne ferramentas para arquivos, imagens, PDFs e texto, com acesso autenticado, histórico de operações e favoritos por usuário.
 
-## About Laravel
+## Funcionalidades
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- **Imagens:** redimensionar, comprimir individualmente ou em lote e converter PDF para imagens.
+- **PDF:** juntar PDFs, criar PDF a partir de imagens, converter PDF para imagens e comprimir PDF.
+- **Texto e listas:** comparar listas, limpar texto, detectar duplicatas, separar listas e formatar texto.
+- **Utilitários:** compactar arquivos em ZIP. Há também páginas de QR Code e hash.
+- **Sistema:** histórico de operações e favoritos, além de perfil e autenticação.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+As ferramentas disponíveis e seus nomes de rota são centralizados em `config/toolbox.php`. O histórico é associado ao usuário; seus registros em cache têm retenção de 30 dias. Resultados com arquivo são acessados por links protegidos pelo usuário proprietário.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Requisitos
 
-## Learning Laravel
+- PHP 8.3 ou superior e Composer.
+- Node.js e npm para compilar os recursos do front-end.
+- Python para compressão de PDF, com PyMuPDF 1.26 ou superior.
+- Um banco de dados suportado pelo Laravel. O arquivo `.env.example` usa SQLite como configuração inicial.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## Instalação local
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Na raiz do projeto, execute:
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer run setup
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+Esse script instala dependências PHP e JavaScript, cria `.env` quando necessário, gera a chave da aplicação, executa as migrations e compila os recursos do front-end.
 
-## Contributing
+Instale o requisito Python usado pela compressão de PDF:
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+```bash
+python -m pip install -r requirements.txt
+```
 
-## Code of Conduct
+Se o Python estiver em outro caminho, defina `PYTHON_BINARY` no `.env`. A variável `PDF_COMPRESSION_TIMEOUT` define o tempo limite em segundos (padrão: `120`).
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Para iniciar o ambiente de desenvolvimento:
 
-## Security Vulnerabilities
+```bash
+composer run dev
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+O comando inicia o servidor Laravel, o Vite, o processamento da fila e a visualização dos logs. Acesse a URL indicada pelo Laravel, geralmente `http://localhost:8000`.
 
-## License
+## Banco de dados e arquivos
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
-# Toolbox
+Configure a conexão em `.env`. Para usar SQLite, confirme que `DB_CONNECTION=sqlite` e que o arquivo `database/database.sqlite` existe; então execute:
+
+```bash
+php artisan migrate
+```
+
+Os arquivos temporários e resultados são gerenciados pelo armazenamento configurado no Laravel. Evite publicar arquivos de usuários ou o conteúdo local de `.env`.
+
+## Testes
+
+Execute a suíte completa com:
+
+```bash
+php artisan test
+```
+
+Para executar os testes do histórico e dos favoritos:
+
+```bash
+php artisan test --filter=ToolHistoryAndFavoritesTest --compact
+```
+
+## Estrutura útil
+
+- `app/Http/Controllers/` — controladores das ferramentas e das áreas do sistema.
+- `app/Services/` — processamento de resultados e compressão de PDF.
+- `config/toolbox.php` — catálogo de ferramentas usadas pela Home e pelos favoritos.
+- `routes/` — rotas agrupadas por categoria de ferramenta.
+- `resources/views/` — telas Blade e componentes reutilizáveis.
+- `scripts/comprimir_pdf.py` — implementação Python da compressão de PDF com PyMuPDF.
+- `tests/Feature/ToolHistoryAndFavoritesTest.php` — testes do histórico e dos favoritos.
+
+## Observações
+
+Algumas opções exibidas em páginas administrativas ou utilitários podem ser informativas ou ainda não estar implementadas. O catálogo de ferramentas funcionais é a referência para os cards favoritados da Home.
