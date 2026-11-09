@@ -17,12 +17,33 @@
 
     @if ($historicos->isNotEmpty())
         <div class="d-flex justify-content-end mb-3">
-            <form action="{{ route('historico.destroy_all') }}" method="POST" onsubmit="return confirm('Apagar todo o histórico e os arquivos associados? Esta ação não pode ser desfeita.');">
+            <form action="{{ route('historico.destroy_all') }}" method="POST">
                 @csrf
                 @method('DELETE')
-                <button type="submit" class="btn btn-outline-danger">
-                    <i class="fas fa-trash-alt mr-1"></i> Apagar todo o histórico
-                </button>
+
+                <x-adminlte-button
+                    type="button"
+                    label="Apagar todo o histórico"
+                    theme="danger"
+                    icon="fas fa-trash-alt"
+                    data-toggle="modal"
+                    data-target="#modal-confirm-delete-all"
+                />
+
+                <x-adminlte-modal
+                    id="modal-confirm-delete-all"
+                    title="Confirmação de exclusão"
+                    theme="danger"
+                    icon="fas fa-exclamation-triangle"
+                    v-centered
+                >
+                    <p>Tem certeza de que deseja apagar todo o histórico e os arquivos associados? Esta ação não pode ser desfeita.</p>
+
+                    <x-slot name="footerSlot">
+                        <x-adminlte-button theme="secondary" label="Cancelar" data-dismiss="modal" />
+                        <x-adminlte-button theme="danger" label="Apagar" type="submit" />
+                    </x-slot>
+                </x-adminlte-modal>
             </form>
         </div>
     @endif
@@ -81,3 +102,4 @@
         @endif
     </x-tool-card>
 @stop
+

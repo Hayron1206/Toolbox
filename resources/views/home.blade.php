@@ -122,26 +122,9 @@
         <x-tool-favorite-button tool-key="ferramentas.imagem.redimensionar" :favorited="in_array('ferramentas.imagem.redimensionar', $favoritos, true)" />
     </div>
 
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        <div class="card tool-card card-disabled h-100">
-            <div class="card-body text-center p-4">
-                <div class="tool-icon-wrapper"><i class="fas fa-edit fa-3x text-primary"></i></div>
-                <h5 class="font-weight-bold mt-3 text-dark">Renomeador em lote</h5>
-                <p class="text-muted small mb-0">Renomeie e copie vários ficheiros sequencialmente (ex: 001, 002).</p>
-            </div>
-        </div>
-    </div>
+    
 
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        <div class="card tool-card card-disabled h-100">
-            <div class="card-body text-center p-4">
-                <div class="tool-icon-wrapper"><i class="fas fa-sitemap fa-3x text-warning"></i></div>
-                <h5 class="font-weight-bold mt-3 text-dark">Organizador</h5>
-                <p class="text-muted small mb-0">Arrume ficheiros automaticamente em pastas por categoria ou extensão.</p>
-            </div>
-        </div>
-    </div>
-
+    
 
     {{-- ==========================================
          GRUPO 2: PDFs
@@ -334,13 +317,16 @@
     </div>
 
     <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
-        <div class="card tool-card card-disabled h-100">
-            <div class="card-body text-center p-4">
-                <div class="tool-icon-wrapper"><i class="fas fa-qrcode fa-3x text-dark"></i></div>
-                <h5 class="font-weight-bold mt-3 text-dark">QR Code</h5>
-                <p class="text-muted small mb-0">Gerador em breve.</p>
+        <a href="{{ route('ferramentas.utilitarios.qrcode') }}" class="tool-link">
+            <div class="card tool-card card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="tool-icon-wrapper"><i class="fas fa-qrcode fa-3x text-dark"></i></div>
+                    <h5 class="font-weight-bold mt-3 text-dark">QR Code</h5>
+                    <p class="text-muted small mb-0">Gere QR Codes para URLs, textos, contatos e muito mais.</p>
+                </div>
             </div>
-        </div>
+        </a>
+        <x-tool-favorite-button tool-key="ferramentas.utilitarios.qrcode" :favorited="in_array('ferramentas.utilitarios.qrcode', $favoritos, true)" />
     </div>
 
     <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container">
@@ -355,6 +341,18 @@
         </a>
         <x-tool-favorite-button tool-key="ferramentas.utilitarios.compactar_zip" :favorited="in_array('ferramentas.utilitarios.compactar_zip', $favoritos, true)" />
     </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4">
+        <div class="card tool-card card-disabled h-100">
+            <div class="card-body text-center p-4">
+                <div class="tool-icon-wrapper"><i class="fas fa-edit fa-3x text-primary"></i></div>
+                <h5 class="font-weight-bold mt-3 text-dark">Renomeador em lote</h5>
+                <p class="text-muted small mb-0">Renomeie e copie vários ficheiros sequencialmente (ex: 001, 002).</p>
+            </div>
+        </div>
+    </div>
+
+    
 
 </div>
 @stop

@@ -62,6 +62,12 @@ return [
             'icon' => 'fas fa-font',
             'route' => 'ferramentas.texto.formatador',
         ],
+        'ferramentas.utilitarios.qrcode' => [
+            'name' => 'Gerador de QR Code',
+            'description' => 'Gere QR Codes para textos e links.',
+            'icon' => 'fas fa-qrcode',
+            'route' => 'ferramentas.utilitarios.qrcode',
+        ],
         'ferramentas.utilitarios.compactar_zip' => [
             'name' => 'Compactar em ZIP',
             'description' => 'Reúna vários arquivos em um único arquivo ZIP.',
@@ -70,3 +76,5 @@ return [
         ],
     ],
 ];
+
+

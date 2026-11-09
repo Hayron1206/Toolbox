@@ -15,6 +15,11 @@
                         <i class="{{ $icone }}"></i>
                     </div>
                     <h2 class="h4">Seu arquivo foi gerado</h2>
+                    @if ($previewUrl)
+                        <div class="mb-4">
+                            <img src="{{ $previewUrl }}" alt="Pré-visualização do QR Code gerado" class="img-fluid border rounded p-2 bg-white" style="max-width: 300px; max-height: 300px;">
+                        </div>
+                    @endif
                     <p class="text-muted mb-4 text-break">{{ $nomeArquivo }}</p>
 
                     <a href="{{ $downloadUrl }}" class="btn btn-{{ $tema }} btn-lg px-4 mb-4">
@@ -31,3 +36,5 @@
         </div>
     </div>
 @stop
+
+

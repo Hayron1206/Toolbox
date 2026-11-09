@@ -33,9 +33,25 @@ class ArquivoResultadoController extends Controller
             'icone' => $configuracao['icone'],
             'tema' => $configuracao['tema'],
             'retornoUrl' => route($configuracao['retorno']),
+            'previewUrl' => $toolKey === 'ferramentas.utilitarios.qrcode'
+                ? route('ferramentas.resultado_arquivo.preview', $token)
+                : null,
         ]);
     }
 
+    public function preview(string $token)
+    {
+        $resultado = $this->resultados->obter($token, (int) auth()->id());
+
+        if (($resultado['tool_key'] ?? null) !== 'ferramentas.utilitarios.qrcode') {
+            abort(404);
+        }
+
+        return response()->file($resultado['caminho'], [
+            'Content-Type' => $resultado['mime_type'],
+            'X-Content-Type-Options' => 'nosniff',
+        ]);
+    }
     public function baixar(string $token)
     {
         $resultado = $this->resultados->obter($token, (int) auth()->id());
@@ -96,6 +112,12 @@ class ArquivoResultadoController extends Controller
                 'tema' => 'success',
                 'retorno' => $toolKey,
             ],
+            'ferramentas.utilitarios.qrcode' => [
+                'titulo' => 'QR Code gerado',
+                'icone' => 'fas fa-qrcode',
+                'tema' => 'primary',
+                'retorno' => $toolKey,
+            ],
             'ferramentas.utilitarios.compactar_zip' => [
                 'titulo' => 'Arquivo compactado',
                 'icone' => 'fas fa-file-archive',
@@ -121,3 +143,8 @@ class ArquivoResultadoController extends Controller
         };
     }
 }
+
+
+
+
+

@@ -12,11 +12,14 @@
     @endif
 
     @if ($favoritos->isEmpty())
-        <x-tool-card title="Sua lista está vazia">
-            <p class="text-muted mb-3">Marque uma ferramenta como favorita para encontrá-la aqui.</p>
-            <a href="{{ route('ferramentas.imagem.comprimir') }}" class="btn btn-primary">
-                <i class="fas fa-compress-arrows-alt mr-1"></i> Abrir Comprimir Imagens
-            </a>
+        <x-tool-card>
+            <div class="text-center py-4 py-md-5">
+                <div class="d-inline-flex align-items-center justify-content-center rounded-circle bg-light text-muted mb-3" style="width: 88px; height: 88px;">
+                    <i class="far fa-star fa-3x" aria-hidden="true"></i>
+                </div>
+                <h4 class="mb-2">Sua lista está vazia</h4>
+                <p class="text-muted mb-0">As ferramentas que você marcar como favoritas aparecerão aqui.</p>
+            </div>
         </x-tool-card>
     @else
         <div class="row">
@@ -39,3 +42,4 @@
         </div>
     @endif
 @stop
+
