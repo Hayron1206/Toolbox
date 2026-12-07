@@ -37,6 +37,12 @@ return [
             'icon' => 'fas fa-file-image',
             'route' => 'ferramentas.pdf.imagens_para_pdf',
         ],
+        'ferramentas.pdf.comprimirpdf' => [
+            'name' => 'Comprimir PDFs',
+            'description' => 'Reduza o tamanho em MB dos arquivos PDF sem perder qualidade.',
+            'icon' => 'fas fa-compress',
+            'route' => 'ferramentas.pdf.comprimirpdf',
+        ],
         'ferramentas.texto.comparador' => [
             'name' => 'Comparador de Listas',
             'description' => 'Encontre interseções e diferenças entre duas listas.',

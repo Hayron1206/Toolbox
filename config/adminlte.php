@@ -188,6 +188,10 @@ return [
             'type'         => 'darkmode-widget',
             'topnav_right' => true,
         ],
+        [
+            'type' => 'sidebar-menu-search',
+            'text' => 'Buscar no menu...',
+        ],
         ['header' => 'TOOLBOX'],
         [
             'text'  => 'Início',

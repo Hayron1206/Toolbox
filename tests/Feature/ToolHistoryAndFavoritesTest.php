@@ -57,6 +57,36 @@ class ToolHistoryAndFavoritesTest extends TestCase
             ->assertSee('Sua lista está vazia');
     }
 
+    public function test_pdf_compression_can_be_favorited_and_home_renders_search_sidebar_and_favorites_section(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get(route('home'))
+            ->assertOk()
+            ->assertSee('tool-search-input')
+            ->assertSee('Exibindo todas as 19 ferramentas disponíveis')
+            ->assertSee('data-widget="sidebar-search"', false)
+            ->assertDontSee('id="favorites-section"', false);
+
+        $this->post(route('favoritos.store', ['toolKey' => 'ferramentas.pdf.comprimirpdf']))
+            ->assertRedirect();
+
+        $this->assertDatabaseHas('user_favorites', [
+            'user_id' => $user->id,
+            'tool_key' => 'ferramentas.pdf.comprimirpdf',
+        ]);
+
+        $this->get(route('home'))
+            ->assertOk()
+            ->assertSee('id="favorites-section"', false)
+            ->assertSee('Comprimir PDFs');
+
+        $this->get(route('favoritos.index'))
+            ->assertOk()
+            ->assertSee('Comprimir PDFs');
+    }
+
     public function test_successful_image_compression_is_saved_in_user_history(): void
     {
         $user = User::factory()->create();
