@@ -369,7 +369,7 @@
         <div class="card tool-card card-disabled h-100">
             <div class="card-body text-center p-4">
                 <div class="tool-icon-wrapper"><i class="fas fa-link fa-3x text-success"></i></div>
-                <h5 class="font-weight-bold mt-3 text-dark">Unir Planilhas</h5>
+                <h5 class="font-weight-bold mt-3 text-dark">Unir Planilhas (EM BREVE)</h5>
                 <p class="text-muted small mb-0">Cruze planilhas ou extraia alunos faltosos usando chaves (CPF/Matrícula).</p>
             </div>
         </div>
@@ -379,7 +379,7 @@
         <div class="card tool-card card-disabled h-100">
             <div class="card-body text-center p-4">
                 <div class="tool-icon-wrapper"><i class="fas fa-cut fa-3x text-success"></i></div>
-                <h5 class="font-weight-bold mt-3 text-dark">Divisor (Linhas)</h5>
+                <h5 class="font-weight-bold mt-3 text-dark">Divisor XLSX (EM BREVE)</h5>
                 <p class="text-muted small mb-0">Quebre um ficheiro Excel gigante em vários ficheiros mais pequenos.</p>
             </div>
         </div>
@@ -389,7 +389,7 @@
         <div class="card tool-card card-disabled h-100">
             <div class="card-body text-center p-4">
                 <div class="tool-icon-wrapper"><i class="fas fa-users fa-3x text-success"></i></div>
-                <h5 class="font-weight-bold mt-3 text-dark">Separador (Colunas)</h5>
+                <h5 class="font-weight-bold mt-3 text-dark">Separador XLSX (EM BREVE)</h5>
                 <p class="text-muted small mb-0">Separe um relatório de matrículas em várias planilhas por Turma/Curso.</p>
             </div>
         </div>
@@ -409,7 +409,7 @@
         <div class="card tool-card card-disabled h-100">
             <div class="card-body text-center p-4">
                 <div class="tool-icon-wrapper"><i class="fas fa-fingerprint fa-3x text-secondary"></i></div>
-                <h5 class="font-weight-bold mt-3 text-dark">Hash MD5/SHA256</h5>
+                <h5 class="font-weight-bold mt-3 text-dark">Hash MD5/SHA256 (EM BREVE)</h5>
                 <p class="text-muted small mb-0">Valide a integridade de ficheiros comparando as suas assinaturas digitais.</p>
             </div>
         </div>
@@ -441,7 +441,7 @@
         <x-tool-favorite-button tool-key="ferramentas.utilitarios.compactar_zip" :favorited="in_array('ferramentas.utilitarios.compactar_zip', $favoritos, true)" />
     </div>
 
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container" data-tool-card data-category="utilitarios" data-keywords="renomeador lote massa sequencial em breve">
+    <!-- <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container" data-tool-card data-category="utilitarios" data-keywords="renomeador lote massa sequencial em breve">
         <div class="card tool-card card-disabled h-100">
             <div class="card-body text-center p-4">
                 <div class="tool-icon-wrapper"><i class="fas fa-edit fa-3x text-primary"></i></div>
@@ -449,7 +449,7 @@
                 <p class="text-muted small mb-0">Renomeie e copie vários ficheiros sequencialmente (ex: 001, 002).</p>
             </div>
         </div>
-    </div>
+    </div> -->
 
     <div class="col-12 d-none" id="tool-empty-state">
         <div class="card shadow-sm">

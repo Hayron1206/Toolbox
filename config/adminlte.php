@@ -235,12 +235,12 @@ return [
             'icon'    => 'fas fa-fw fa-file-excel',
             'submenu' => [
                 [
-                    'text'  => 'Unir Planilhas',
+                    'text'  => 'Unir Planilhas (EM BREVE)',
                     'route' => 'ferramentas.planilhas.unir',
                     'icon'  => 'far fa-fw fa-circle',
                 ],
                 [
-                    'text'  => 'Divisor de Planilhas',
+                    'text'  => 'Divisor de Planilhas (EM BREVE)',
                     'route' => 'ferramentas.planilhas.divisor',
                     'icon'  => 'far fa-fw fa-circle',
                 ],
