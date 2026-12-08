@@ -10,7 +10,7 @@
     <div class="row">
         <div class="col-12">
             <x-tool-card title="Altere a largura e altura da sua imagem">
-                <form action="{{ route('ferramentas.imagem.redimensionar.post') }}" method="POST" enctype="multipart/form-data">
+                <form action="{{ route('ferramentas.imagem.redimensionar.post') }}" method="POST" enctype="multipart/form-data" class="form-redimensionar-imagem">
                     @csrf
                     <x-validation-errors />
                     <div class="row h-100">

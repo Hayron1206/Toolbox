@@ -65,7 +65,10 @@ class ToolHistoryAndFavoritesTest extends TestCase
             ->get(route('home'))
             ->assertOk()
             ->assertSee('tool-search-input')
-            ->assertSee('Exibindo todas as 19 ferramentas disponíveis')
+            ->assertSee('Exibindo todas as 21 ferramentas disponíveis')
+            ->assertSee('Calculadora Hash')
+            ->assertSee('Renomeador em massa')
+            ->assertSee('Organizador de arquivos')
             ->assertSee('data-widget="sidebar-search"', false)
             ->assertDontSee('id="favorites-section"', false);
 
@@ -119,6 +122,31 @@ class ToolHistoryAndFavoritesTest extends TestCase
         $this->assertSame([], Cache::store('history')->get('tool-history:user:' . $user->id, []));
         $this->get(route('ferramentas.resultado_arquivo.download', $historico['result_token']))
             ->assertNotFound();
+    }
+
+    public function test_history_renders_array_values_in_options(): void
+    {
+        $user = User::factory()->create();
+        app(\App\Services\ArquivoResultadoService::class)->registrarHistorico($user->id, [
+            'tool_key' => 'ferramentas.imagem.conversor_imagem',
+            'input_files' => ['entrada.png'],
+            'options' => [
+                'formats' => ['png', 'jpg'],
+                'group_by' => 'extension',
+                'folders' => ['ext_png' => 'png', 'ext_jpg' => 'jpg'],
+            ],
+            'output_name' => 'saida.zip',
+            'status' => 'completed',
+        ]);
+
+        $this->actingAs($user)
+            ->get(route('historico.index'))
+            ->assertOk()
+            ->assertSee('Formatos: PNG, JPG')
+            ->assertSee('Agrupar por: Extensão')
+            ->assertSee('Pastas de destino: png, jpg')
+            ->assertDontSee('ext_png')
+            ->assertDontSee('group_by');
     }
 
     public function test_user_can_clear_all_cached_history(): void

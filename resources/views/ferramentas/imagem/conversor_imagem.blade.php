@@ -7,7 +7,7 @@
         icon="fas fa-exchange-alt"
         title="Conversor de Imagens"
         description="Converta imagens individualmente ou em lote para formatos populares."
-        color="warning"
+        color="primary"
     />
 @stop
 
@@ -16,7 +16,7 @@
         <div class="col-12">
             <x-validation-errors />
 
-            <x-tool-card title="Selecione os arquivos e configure a conversão" icon="fas fa-file-image" theme="warning" padding="p-4">
+            <x-tool-card title="Selecione os arquivos e configure a conversão" icon="fas fa-file-image" theme="primary" padding="p-4">
                 <form
                     action="{{ route('ferramentas.imagem.conversor_imagem.post') }}"
                     method="POST"
@@ -78,7 +78,7 @@
                     <small class="form-text text-muted mb-3">A extensão será adicionada automaticamente. Em conversões em lote, este será o nome do arquivo ZIP.</small>
 
                     <div class="d-flex justify-content-center mt-4">
-                        <button type="submit" class="btn btn-warning btn-lg px-5 shadow-sm">
+                        <button type="submit" class="btn btn-primary btn-lg px-5 shadow-sm">
                             <i class="fas fa-exchange-alt mr-2" aria-hidden="true"></i>
                             Converter imagens
                         </button>

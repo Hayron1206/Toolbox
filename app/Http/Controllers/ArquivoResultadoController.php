@@ -129,6 +129,18 @@ class ArquivoResultadoController extends Controller
                 'tema' => 'primary',
                 'retorno' => $toolKey,
             ],
+            'ferramentas.utilitarios.renomeador' => [
+                'titulo' => 'Arquivos renomeados',
+                'icone' => 'fas fa-edit',
+                'tema' => 'primary',
+                'retorno' => $toolKey,
+            ],
+            'ferramentas.utilitarios.organizador' => [
+                'titulo' => 'Arquivos organizados',
+                'icone' => 'fas fa-folder-open',
+                'tema' => 'success',
+                'retorno' => $toolKey,
+            ],
             default => null,
         };
     }

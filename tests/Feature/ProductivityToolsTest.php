@@ -270,6 +270,144 @@ class ProductivityToolsTest extends TestCase
         $zip->close();
     }
 
+    public function test_hash_calculator_returns_md5_and_sha256_for_uploaded_files(): void
+    {
+        $conteudo = 'conteudo para calcular hash';
+
+        $this->post(route('ferramentas.utilitarios.hash.post'), [
+            'arquivos' => [UploadedFile::fake()->createWithContent('documento.txt', $conteudo)],
+        ])->assertOk()
+            ->assertSee('documento.txt')
+            ->assertSee(hash('md5', $conteudo))
+            ->assertSee(hash('sha256', $conteudo));
+    }
+
+    public function test_mass_renamer_creates_sequential_copies_in_a_zip(): void
+    {
+        $this->post(route('ferramentas.utilitarios.renomeador.post'), [
+            'arquivos' => [
+                UploadedFile::fake()->createWithContent('um.txt', 'primeiro'),
+                UploadedFile::fake()->createWithContent('dois.pdf', 'segundo'),
+            ],
+            'prefixo' => 'relatorio',
+            'inicio' => 7,
+        ])->assertRedirect();
+
+        $entrada = $this->historyEntry('ferramentas.utilitarios.renomeador');
+        $resultado = app(ArquivoResultadoService::class)->obter($entrada['result_token'], $this->user->id);
+        $zip = new ZipArchive();
+
+        $this->assertSame('arquivos_renomeados.zip', $entrada['output_name']);
+        $this->assertSame(true, $zip->open($resultado['caminho']));
+        $this->assertSame('primeiro', $zip->getFromName('relatorio_007.txt'));
+        $this->assertSame('segundo', $zip->getFromName('relatorio_008.pdf'));
+        $zip->close();
+    }
+
+    public function test_file_organizer_groups_files_by_extension_and_avoids_name_collisions(): void
+    {
+        $this->post(route('ferramentas.utilitarios.organizador.post'), [
+            'arquivos' => [
+                UploadedFile::fake()->createWithContent('lista.txt', 'primeira lista'),
+                UploadedFile::fake()->createWithContent('lista.txt', 'segunda lista'),
+                UploadedFile::fake()->createWithContent('relatorio.PDF', 'relatorio'),
+            ],
+            'nome_arquivo' => 'meus_arquivos.zip',
+            'pastas' => [
+                'ext_txt' => 'textos de apoio',
+                'ext_pdf' => 'documentos',
+            ],
+        ])->assertRedirect();
+
+        $entrada = $this->historyEntry('ferramentas.utilitarios.organizador');
+        $resultado = app(ArquivoResultadoService::class)->obter($entrada['result_token'], $this->user->id);
+        $zip = new ZipArchive();
+
+        $this->assertSame('meus_arquivos.zip', $entrada['output_name']);
+        $this->assertSame([
+            'group_by' => 'extension',
+            'folders' => ['ext_txt' => 'textos_de_apoio', 'ext_pdf' => 'documentos'],
+        ], $entrada['options']);
+        $this->assertSame(true, $zip->open($resultado['caminho']));
+        $this->assertSame('primeira lista', $zip->getFromName('textos_de_apoio/lista.txt'));
+        $this->assertSame('segunda lista', $zip->getFromName('textos_de_apoio/lista_2.txt'));
+        $this->assertSame('relatorio', $zip->getFromName('documentos/relatorio.PDF'));
+        $zip->close();
+    }
+
+    public function test_file_organizer_can_group_files_by_category(): void
+    {
+        $this->post(route('ferramentas.utilitarios.organizador.post'), [
+            'arquivos' => [
+                UploadedFile::fake()->createWithContent('foto.png', 'imagem'),
+                UploadedFile::fake()->createWithContent('relatorio.pdf', 'documento'),
+                UploadedFile::fake()->createWithContent('backup.zip', 'compactado'),
+            ],
+            'group_by' => 'category',
+            'nome_arquivo' => 'por_categoria',
+        ])->assertRedirect();
+
+        $entrada = $this->historyEntry('ferramentas.utilitarios.organizador');
+        $resultado = app(ArquivoResultadoService::class)->obter($entrada['result_token'], $this->user->id);
+        $zip = new ZipArchive();
+
+        $this->assertSame('category', $entrada['options']['group_by']);
+        $this->assertSame(true, $zip->open($resultado['caminho']));
+        $this->assertSame('imagem', $zip->getFromName('imagens/foto.png'));
+        $this->assertSame('documento', $zip->getFromName('documentos/relatorio.pdf'));
+        $this->assertSame('compactado', $zip->getFromName('compactados/backup.zip'));
+        $zip->close();
+    }
+
+    public function test_file_organizer_can_group_files_by_modification_date(): void
+    {
+        $this->post(route('ferramentas.utilitarios.organizador.post'), [
+            'arquivos' => [
+                UploadedFile::fake()->createWithContent('um.txt', 'primeiro'),
+                UploadedFile::fake()->createWithContent('dois.txt', 'segundo'),
+            ],
+            'group_by' => 'date',
+            'datas_arquivo' => ['2026-03-01', '2026-03-15'],
+            'nome_arquivo' => 'por_data',
+        ])->assertRedirect();
+
+        $entrada = $this->historyEntry('ferramentas.utilitarios.organizador');
+        $resultado = app(ArquivoResultadoService::class)->obter($entrada['result_token'], $this->user->id);
+        $zip = new ZipArchive();
+
+        $this->assertSame('date', $entrada['options']['group_by']);
+        $this->assertSame(true, $zip->open($resultado['caminho']));
+        $this->assertSame('primeiro', $zip->getFromName('2026_03_01/um.txt'));
+        $this->assertSame('segundo', $zip->getFromName('2026_03_15/dois.txt'));
+        $zip->close();
+    }
+
+    public function test_file_organizer_can_group_files_by_initial_letter(): void
+    {
+        $this->post(route('ferramentas.utilitarios.organizador.post'), [
+            'arquivos' => [
+                UploadedFile::fake()->createWithContent('Ana.txt', 'letra a'),
+                UploadedFile::fake()->createWithContent('Bruno.txt', 'letra b'),
+                UploadedFile::fake()->createWithContent('1arquivo.txt', 'número'),
+                UploadedFile::fake()->createWithContent('!outro.txt', 'outro'),
+            ],
+            'group_by' => 'initial_letter',
+            'nome_arquivo' => 'por_letra',
+        ])->assertRedirect();
+
+        $entrada = $this->historyEntry('ferramentas.utilitarios.organizador');
+        $resultado = app(ArquivoResultadoService::class)->obter($entrada['result_token'], $this->user->id);
+        $zip = new ZipArchive();
+
+        $this->assertSame('initial_letter', $entrada['options']['group_by']);
+        $this->assertSame(true, $zip->open($resultado['caminho']));
+        $this->assertSame('letra a', $zip->getFromName('A/Ana.txt'));
+        $this->assertSame('letra b', $zip->getFromName('B/Bruno.txt'));
+        $this->assertSame('número', $zip->getFromName('0_9/1arquivo.txt'));
+        $this->assertSame('outro', $zip->getFromName('outros/!outro.txt'));
+        $zip->close();
+    }
+
     private function historyEntry(string $toolKey): array
     {
         $entry = collect(Cache::store('history')->get('tool-history:user:' . $this->user->id))

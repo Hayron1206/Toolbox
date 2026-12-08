@@ -116,7 +116,7 @@
 
         <div class="d-flex flex-wrap justify-content-between align-items-start mt-2 px-1">
             <span id="tool-count-indicator" class="text-muted small mt-1" aria-live="polite">
-                Exibindo todas as 19 ferramentas disponíveis
+                Exibindo todas as 21 ferramentas disponíveis
             </span>
             <div class="d-flex flex-column align-items-end text-right text-muted small mt-1">
                 <span>Pressione <kbd>/</kbd> para buscar</span>
@@ -405,14 +405,17 @@
         <hr class="mt-0">
     </div>
 
-    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container" data-tool-card data-category="utilitarios" data-keywords="hash md5 sha256 integridade em breve">
-        <div class="card tool-card card-disabled h-100">
-            <div class="card-body text-center p-4">
-                <div class="tool-icon-wrapper"><i class="fas fa-fingerprint fa-3x text-secondary"></i></div>
-                <h5 class="font-weight-bold mt-3 text-dark">Hash MD5/SHA256 (EM BREVE)</h5>
-                <p class="text-muted small mb-0">Valide a integridade de ficheiros comparando as suas assinaturas digitais.</p>
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container" data-tool-card data-category="utilitarios" data-keywords="hash md5 sha256 integridade arquivo">
+        <a href="{{ route('ferramentas.utilitarios.hash') }}" class="tool-link">
+            <div class="card shadow-sm tool-card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="tool-icon-wrapper"><i class="fas fa-fingerprint fa-3x text-secondary"></i></div>
+                    <h5 class="font-weight-bold mt-3 text-dark">Calculadora Hash</h5>
+                    <p class="text-muted small mb-0">Calcule os hashes MD5 e SHA-256 de arquivos enviados.</p>
+                </div>
             </div>
-        </div>
+        </a>
+        <x-tool-favorite-button tool-key="ferramentas.utilitarios.hash" :favorited="in_array('ferramentas.utilitarios.hash', $favoritos, true)" />
     </div>
 
     <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container" data-tool-card data-category="utilitarios" data-keywords="qr code qrcode link url png svg">
@@ -441,15 +444,31 @@
         <x-tool-favorite-button tool-key="ferramentas.utilitarios.compactar_zip" :favorited="in_array('ferramentas.utilitarios.compactar_zip', $favoritos, true)" />
     </div>
 
-    <!-- <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container" data-tool-card data-category="utilitarios" data-keywords="renomeador lote massa sequencial em breve">
-        <div class="card tool-card card-disabled h-100">
-            <div class="card-body text-center p-4">
-                <div class="tool-icon-wrapper"><i class="fas fa-edit fa-3x text-primary"></i></div>
-                <h5 class="font-weight-bold mt-3 text-dark">Renomeador em lote</h5>
-                <p class="text-muted small mb-0">Renomeie e copie vários ficheiros sequencialmente (ex: 001, 002).</p>
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container" data-tool-card data-category="utilitarios" data-keywords="renomeador arquivos lote prefixo sequencial">
+        <a href="{{ route('ferramentas.utilitarios.renomeador') }}" class="tool-link">
+            <div class="card shadow-sm tool-card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="tool-icon-wrapper"><i class="fas fa-edit fa-3x text-primary"></i></div>
+                    <h5 class="font-weight-bold mt-3 text-dark">Renomeador em massa</h5>
+                    <p class="text-muted small mb-0">Renomeie cópias de arquivos com prefixo e numeração sequencial.</p>
+                </div>
             </div>
-        </div>
-    </div> -->
+        </a>
+        <x-tool-favorite-button tool-key="ferramentas.utilitarios.renomeador" :favorited="in_array('ferramentas.utilitarios.renomeador', $favoritos, true)" />
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6 mb-4 tool-card-container" data-tool-card data-category="utilitarios" data-keywords="organizador arquivos pastas extensão">
+        <a href="{{ route('ferramentas.utilitarios.organizador') }}" class="tool-link">
+            <div class="card shadow-sm tool-card h-100">
+                <div class="card-body text-center p-4">
+                    <div class="tool-icon-wrapper"><i class="fas fa-folder-open fa-3x text-warning"></i></div>
+                    <h5 class="font-weight-bold mt-3 text-dark">Organizador de arquivos</h5>
+                    <p class="text-muted small mb-0">Organize cópias dos arquivos em pastas por extensão.</p>
+                </div>
+            </div>
+        </a>
+        <x-tool-favorite-button tool-key="ferramentas.utilitarios.organizador" :favorited="in_array('ferramentas.utilitarios.organizador', $favoritos, true)" />
+    </div>
 
     <div class="col-12 d-none" id="tool-empty-state">
         <div class="card shadow-sm">
@@ -554,6 +573,8 @@
             updateCategoryPills();
             applyFilters();
         };
+
+        applyFilters();
 
         searchForm?.addEventListener('submit', (event) => {
             event.preventDefault();

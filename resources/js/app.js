@@ -10,3 +10,6 @@ import '../css/image-resize.css';
 import './image-resize';
 import '../css/pdf-to-images.css';
 import './pdf-to-images';
+import './pdf-compress';
+import './hash-calculator';
+import './file-organizer';

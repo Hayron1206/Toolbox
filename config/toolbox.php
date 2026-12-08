@@ -19,7 +19,8 @@ return [
             'description' => 'Converta imagens para os formatos JPG, PNG ou WEBP.',
             'icon' => 'fas fa-exchange-alt',
             'route' => 'ferramentas.imagem.conversor_imagem',
-        ],        'ferramentas.imagem.pdf_para_imagens' => [
+        ],
+        'ferramentas.imagem.pdf_para_imagens' => [
             'name' => 'PDF para Imagens',
             'description' => 'Extraia as páginas de um ou vários PDFs como imagens.',
             'icon' => 'fas fa-file-export',
@@ -78,6 +79,24 @@ return [
             'description' => 'Gere QR Codes para textos e links.',
             'icon' => 'fas fa-qrcode',
             'route' => 'ferramentas.utilitarios.qrcode',
+        ],
+        'ferramentas.utilitarios.hash' => [
+            'name' => 'Calculadora Hash',
+            'description' => 'Calcule os hashes MD5 e SHA-256 de arquivos.',
+            'icon' => 'fas fa-fingerprint',
+            'route' => 'ferramentas.utilitarios.hash',
+        ],
+        'ferramentas.utilitarios.renomeador' => [
+            'name' => 'Renomeador em massa',
+            'description' => 'Renomeie cópias de arquivos com prefixo e numeração sequencial.',
+            'icon' => 'fas fa-edit',
+            'route' => 'ferramentas.utilitarios.renomeador',
+        ],
+        'ferramentas.utilitarios.organizador' => [
+            'name' => 'Organizador de arquivos',
+            'description' => 'Organize cópias dos arquivos em pastas por extensão.',
+            'icon' => 'fas fa-folder-open',
+            'route' => 'ferramentas.utilitarios.organizador',
         ],
         'ferramentas.utilitarios.compactar_zip' => [
             'name' => 'Compactar em ZIP',

@@ -236,12 +236,14 @@ return [
             'submenu' => [
                 [
                     'text'  => 'Unir Planilhas (EM BREVE)',
-                    'route' => 'ferramentas.planilhas.unir',
+                    'url'   => '#',
+                    'class' => 'disabled',
                     'icon'  => 'far fa-fw fa-circle',
                 ],
                 [
                     'text'  => 'Divisor de Planilhas (EM BREVE)',
-                    'route' => 'ferramentas.planilhas.divisor',
+                    'url'   => '#',
+                    'class' => 'disabled',
                     'icon'  => 'far fa-fw fa-circle',
                 ],
             ],
@@ -261,7 +263,7 @@ return [
                     'icon'  => 'fas fa-fw fa-file-image',
                 ],
                 [
-                    'text'  => 'Comprimir PDFs',
+                    'text'  => 'Comprimir PDF',
                     'route' => 'ferramentas.pdf.comprimirpdf', 
                     'icon'  => 'fas fa-fw fa-compress',
                 ],

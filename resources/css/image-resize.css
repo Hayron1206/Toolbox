@@ -24,7 +24,7 @@
 
 .custom-range { width: 100%; }
 
-.custom-file-label::after {
+.form-redimensionar-imagem .custom-file-label::after {
     content: "\f093" !important;
     font-family: "Font Awesome 5 Free" !important;
     font-weight: 900 !important;

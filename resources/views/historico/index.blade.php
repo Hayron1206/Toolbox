@@ -52,6 +52,47 @@
         @if ($historicos->isEmpty())
             <p class="text-muted mb-0">Ainda não há operações registradas. Use uma ferramenta para começar.</p>
         @else
+            @php
+                $rotulosOpcoes = [
+                    'acao' => 'Ação',
+                    'apenas_numeros' => 'Somente números',
+                    'background' => 'Fundo',
+                    'batch' => 'Processamento em lote',
+                    'category' => 'Categoria',
+                    'date' => 'Data de modificação',
+                    'format' => 'Formato',
+                    'formats' => 'Formatos',
+                    'folders' => 'Pastas de destino',
+                    'group_by' => 'Agrupar por',
+                    'height' => 'Altura',
+                    'ignorar_caixa' => 'Ignorar maiúsculas e minúsculas',
+                    'initial_letter' => 'Letra inicial',
+                    'orientation' => 'Orientação',
+                    'opcoes' => 'Ajustes',
+                    'page_size' => 'Tamanho da página',
+                    'prefix' => 'Prefixo',
+                    'quality' => 'Qualidade',
+                    'quiet_zone_modules' => 'Margem do QR Code',
+                    'remover_em_branco' => 'Remover linhas em branco',
+                    'start_number' => 'Número inicial',
+                    'tamanho_grupo' => 'Tamanho dos grupos',
+                    'width' => 'Largura',
+                ];
+                $valoresOpcoes = [
+                    'aparar_linhas' => 'Aparar linhas',
+                    'baixa' => 'Baixa',
+                    'branco' => 'Branco',
+                    'compacta' => 'Compacta',
+                    'equilibrada' => 'Equilibrada',
+                    'extension' => 'Extensão',
+                    'jpeg' => 'JPG',
+                    'jpg' => 'JPG',
+                    'media' => 'Média',
+                    'reduzir_espacos' => 'Reduzir espaços',
+                    'remover_linhas_vazias' => 'Remover linhas vazias',
+                    'alta' => 'Alta',
+                ];
+            @endphp
             <div class="table-responsive">
                 <table class="table table-striped table-hover mb-0">
                     <thead>
@@ -72,7 +113,49 @@
                                 <td>{{ implode(', ', $historico['input_files'] ?? []) }}</td>
                                 <td>{{ $historico['output_name'] }}</td>
                                 <td>
-                                    @php($opcoesVisiveis = collect($historico['options'] ?? [])->map(fn ($valor, $chave) => $chave . ': ' . (is_bool($valor) ? ($valor ? 'sim' : 'não') : $valor))->implode(', '))
+                                    @php
+                                        $opcoesVisiveis = collect($historico['options'] ?? [])
+                                            ->map(function ($valor, $chave) use ($rotulosOpcoes, $valoresOpcoes) {
+                                                if ($chave === 'folders' && is_array($valor)) {
+                                                    $valor = collect($valor)->values()->implode(', ');
+                                                } elseif (is_array($valor)) {
+                                                    $valor = collect($valor)
+                                                        ->map(function ($item) use ($valoresOpcoes) {
+                                                            if (is_bool($item)) {
+                                                                return $item ? 'Sim' : 'Não';
+                                                            }
+
+                                                            if (is_string($item)) {
+                                                                return $valoresOpcoes[$item] ?? strtoupper($item);
+                                                            }
+
+                                                            return is_scalar($item)
+                                                                ? (string) $item
+                                                                : json_encode($item, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+                                                        })
+                                                        ->implode(', ');
+                                                } elseif ($chave === 'orientation') {
+                                                    $valor = ['P' => 'Retrato', 'L' => 'Paisagem'][$valor] ?? $valor;
+                                                } elseif ($chave === 'page_size') {
+                                                    $valor = ['personalizada' => 'Personalizada', 'LETTER' => 'Carta', 'LEGAL' => 'Ofício'][$valor] ?? $valor;
+                                                } elseif ($chave === 'group_by') {
+                                                    $valor = $valoresOpcoes[$valor] ?? $valor;
+                                                } elseif ($chave === 'format') {
+                                                    $valor = $valoresOpcoes[$valor] ?? strtoupper($valor);
+                                                } elseif (is_string($valor)) {
+                                                    $valor = $valoresOpcoes[$valor] ?? $valor;
+                                                }
+
+                                                if (is_bool($valor)) {
+                                                    $valor = $valor ? 'Sim' : 'Não';
+                                                }
+
+                                                $rotulo = $rotulosOpcoes[$chave] ?? ucfirst(str_replace('_', ' ', $chave));
+
+                                                return $rotulo . ': ' . $valor;
+                                            })
+                                            ->implode(', ');
+                                    @endphp
                                     {{ $opcoesVisiveis ?: '—' }}
                                 </td>
                                 <td>
